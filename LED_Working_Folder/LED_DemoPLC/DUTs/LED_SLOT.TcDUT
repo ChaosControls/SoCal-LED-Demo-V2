@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <DUT Name="LED_SLOT" Id="{c6064fde-e105-4bd3-9fec-f2b68205ddff}">
+    <Declaration><![CDATA[TYPE LED_SLOT :
+STRUCT
+	bBusy AT %I* : BOOL;
+	bExecute AT %Q* : BOOL;
+	bSend AT %Q* : BOOL;
+	bUpdate AT %Q* : BOOL;
+	bWrite AT %Q* : BOOL;
+	nIndex AT %Q* : USINT;
+	nElement AT %Q* : ARRAY [0..7] OF UDINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

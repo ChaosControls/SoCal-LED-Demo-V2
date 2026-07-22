@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <POU Name="fbGif_Buffer" Id="{9f1cba13-4ed3-454f-abf1-c3cdc6bb8662}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK PUBLIC fbGif_Buffer
+VAR_INPUT
+	bLoad     : BOOL;
+	sFilePath : STRING;
+END_VAR
+
+VAR_OUTPUT
+    gifFrames   : ARRAY[0..200] OF ARRAY[0..31] OF ARRAY[0..63] OF UDINT;
+    gifTimes    : ARRAY[0..200] OF UDINT;
+    nFrameCount : INT;
+    bBusy     : BOOL;
+    bDone     : BOOL;
+    bError    : BOOL;
+    sErrorMsg : STRING;
+END_VAR
+
+VAR
+    fbOpen  : FB_FileOpen;
+    fbClose : FB_FileClose;
+    fbRead  : FB_FileRead;
+    hFile   : UINT;
+
+    nState  : INT := 0;
+
+    // 20 KB byte buffer — holds one full CSV line
+    aBuffer : ARRAY[0..19999] OF BYTE;
+    nBytesRead : UDINT;
+
+    // Parsing state
+    nBufIdx     : UDINT;       // current position in aBuffer
+    nFrame      : INT;
+    nPixel      : INT;         // 0 = timestamp, 1..2048 = pixels
+    nFieldVal   : UDINT;       // accumulator for current field
+    bInField    : BOOL;        // TRUE once we see a digit
+    bHeaderDone : BOOL;        // TRUE after first line is skipped
+    nRow        : INT;
+    nCol        : INT;
+    nByte       : BYTE;
+    bLineDone   : BOOL;
+    bFileDone   : BOOL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[CASE nState OF
+
+0: // Idle
+    IF bLoad THEN
+        bLoad       := FALSE;
+        nFrame      := 0;
+        nFrameCount := 0;
+        bBusy       := TRUE;
+        bDone       := FALSE;
+        bError      := FALSE;
+        sErrorMsg   := '';
+        bHeaderDone := FALSE;
+        bFileDone   := FALSE;
+        nState      := 10;
+    END_IF
+
+// ---- Open file ----
+10:
+    fbOpen(bExecute  := TRUE,
+           sNetId    := '',
+           sPathName := sFilePath,
+           ePath     := PATH_GENERIC,
+           nMode     := FOPEN_MODEREAD OR FOPEN_MODETEXT);
+    nState := 11;
+
+11:
+    fbOpen(bExecute := FALSE);
+    IF NOT fbOpen.bBusy THEN
+        IF fbOpen.bError THEN
+            bError    := TRUE;
+            sErrorMsg := CONCAT('File open failed. ErrId: ', UDINT_TO_STRING(fbOpen.nErrId));
+            nState    := 90;
+        ELSE
+            hFile  := fbOpen.hFile;
+            nState := 20;
+        END_IF
+    END_IF
+
+// ---- Read a chunk into byte buffer ----
+20:
+    IF nFrame > 200 THEN
+        nFrameCount := nFrame;
+        nState      := 90;
+    ELSE
+        fbRead(bExecute := TRUE,
+               sNetId   := '',
+               hFile    := hFile,
+               pReadBuff := ADR(aBuffer),
+               cbReadLen := SIZEOF(aBuffer));
+        nState := 21;
+    END_IF
+
+21:
+    fbRead(bExecute := FALSE);
+    IF NOT fbRead.bBusy THEN
+        IF fbRead.bError AND fbRead.nErrId <> 16#745 THEN
+            // 16#745 = EOF, not a real error
+            bError    := TRUE;
+            sErrorMsg := CONCAT('Read error. ErrId: ', UDINT_TO_STRING(fbRead.nErrId));
+            nState    := 90;
+        ELSE
+            nBytesRead := fbRead.cbRead;
+            IF nBytesRead = 0 THEN
+                // EOF — all done
+                nFrameCount := nFrame;
+                nState      := 90;
+            ELSE
+                nBufIdx := 0;
+                nState  := 30;
+            END_IF
+        END_IF
+    END_IF
+
+// ---- Parse bytes from buffer ----
+30:
+    WHILE nBufIdx < nBytesRead DO
+        nByte := aBuffer[nBufIdx];
+        nBufIdx := nBufIdx + 1;
+
+        IF nByte = 10 OR nByte = 13 THEN
+            // LF (10) or CR (13) — end of line
+            IF bInField THEN
+                // Commit the last field on this line
+                IF NOT bHeaderDone THEN
+                    // Skip header — do nothing
+                ELSIF nPixel = 0 THEN
+                    gifTimes[nFrame] := nFieldVal;
+                ELSIF nPixel >= 1 AND nPixel <= 2048 THEN
+                    nRow := (nPixel - 1) / 64;
+                    nCol := (nPixel - 1) MOD 64;  // 0..63
+                    gifFrames[nFrame][nRow][nCol] := nFieldVal;
+                END_IF
+
+                bInField := FALSE;
+                nFieldVal := 0;
+
+                IF bHeaderDone THEN
+                    nFrame := nFrame + 1;
+                    IF nFrame > 200 THEN
+                        nFrameCount := nFrame;
+                        nState := 90;
+                        RETURN;
+                    END_IF
+                END_IF
+
+                bHeaderDone := TRUE;
+                nPixel := 0;
+            END_IF
+            // Ignore bare CR/LF (handles CR+LF pairs)
+
+        ELSIF nByte = 44 THEN
+            // Comma — field separator
+            IF bInField THEN
+                IF NOT bHeaderDone THEN
+                    // Skip header fields
+                ELSIF nPixel = 0 THEN
+                    gifTimes[nFrame] := nFieldVal;
+                ELSIF nPixel >= 1 AND nPixel <= 2048 THEN
+                    nRow := (nPixel - 1) / 64;
+                    nCol := (nPixel - 1) MOD 64;  // 0..63
+                    gifFrames[nFrame][nRow][nCol] := nFieldVal;
+                END_IF
+            END_IF
+
+            nFieldVal := 0;
+            bInField  := FALSE;
+            nPixel    := nPixel + 1;
+
+        ELSIF nByte >= 48 AND nByte <= 57 THEN
+            // Digit '0'..'9'
+            bInField  := TRUE;
+            nFieldVal := nFieldVal * 10 + BYTE_TO_UDINT(nByte - 48);
+
+        // else: skip any other character (spaces, BOM, etc.)
+        END_IF
+
+    END_WHILE
+
+    // Buffer exhausted — read more
+    nState := 20;
+
+// ---- Close file ----
+90:
+    fbClose(bExecute := TRUE, sNetId := '', hFile := hFile);
+    nState := 91;
+
+91:
+    fbClose(bExecute := FALSE);
+    IF NOT fbClose.bBusy THEN
+        nState := 99;
+    END_IF
+
+99:
+    bBusy := FALSE;
+    IF NOT bError THEN
+        bDone := TRUE;
+    END_IF
+    nState := 0;
+
+END_CASE
+]]></ST>
+    </Implementation>
+    <LineIds Name="fbGif_Buffer">
+      <LineId Id="345" Count="159" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

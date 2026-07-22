@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+  <POU Name="MAIN" Id="{7d010e78-584d-4d11-ad1b-646dac6c129b}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	//State Machine Controls
+	bStart : BOOL := FALSE;
+	nState : USINT := 0;
+	
+	//Main Functions of LED Panel
+	transform : FB_MatrixTransform; // Transforms matrix to single array for IO
+	fMarquee : fbBeckhoffMarquee; // Marquee mode for LED Pwnel idle display
+	game : fb_BeckhoffInvaders; // Game more for interactive game demo
+	fbLampCheck : fb_LampTest;// Check to see if all the LED can light up
+	startUP : fb_StartUpScreen;// Screen that prompts LED function
+	doom : fb_Doom;//Will it play DOOm?
+	
+	
+	// Func
+	enable : BOOL := TRUE;
+	draw : BOOL := FALSE;
+	play : BOOL;
+	frameCount : INT := 0;
+	
+	//Colors  (0xWWBBGGRR)
+	colorFade : UDINT;
+	cGreen : UDINT := 255000;
+	cRed : UDINT := 255;
+	cBlue : UDINT := 300000000;
+	bGifsLoaded : BOOL := FALSE;
+	
+	
+	//matrix
+	row : USINT;
+	col : USINT;
+	
+	//controls
+	controller : gameControls;
+	startDoom : NT_StartProcess;
+    bDoomLaunched : BOOL := FALSE;
+	
+	aBut : BOOL;
+	// Create a new controller
+    XboxController : FB_Xbox_Controller(NetID := '', iControllerNumber := 1);
+    // Status of controller connection
+    bIsConnected : BOOL;
+
+	//Debug
+	testLEDs: BOOL;
+	
+	//Panel State Machine
+	resetTimer : TON;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//NEED Project Description: ...
+
+
+resetTimer(IN := XboxController.P_Buttons.bY_Button, PT := T#3S);
+IF resetTimer.Q THEN
+	fMarquee.nState := 0;
+	fMarquee.initBackground := FALSE;
+	game.gState := 0;
+	game.nState := 0;
+	fbLampCheck.initScreen := FALSE;
+	startUp.nState := 0;
+	nState := 0;
+END_IF
+
+//Update Input/Game Controls
+controller.aButton := XboxController.P_Buttons.bA_Button OR IO.A_button OR HMI.aButton; 
+controller.bButton := XboxController.P_Buttons.bB_Button OR IO.B_button OR HMI.bButton;
+controller.xButton := XboxController.P_Buttons.bX_Button OR IO.B_button OR HMI.xButton;
+controller.rbutton := XboxController.P_Buttons.bRight_Shoulder;
+controller.jsLeft := IO.joyLeft OR HMI.joyLeft OR XboxController.P_Left_Joystick.fX < -20;
+controller.jsRight := IO.joyRight OR HMI.joyRight OR XboxController.P_Left_Joystick.fX > 20;
+DOOMgvl.jsLeftX  := XboxController.P_Left_Joystick.fX;
+DOOMgvl.jsLeftY  := XboxController.P_Left_Joystick.fY;
+DOOMgvl.jsRightX := XboxController.P_Right_Joystick.fX;
+DOOMgvl.jsRightY := XboxController.P_Right_Joystick.fY;
+DOOMgvl.btnA     := controller.aButton;
+DOOMgvl.btnB     := controller.bButton;
+DOOMgvl.btnX     := controller.xButton;
+DOOMgvl.btnStart := XboxController.P_Buttons.bStart;
+
+DOOMgvl.bActive := (nState = 40);
+IF nState <> 40 THEN
+    bDoomLaunched := FALSE;  // allow relaunch on next shoulder press
+END_IF
+
+//Panel State Machine
+CASE nState OF
+	0://Selection screen
+		startUp(controls:= controller,
+				selection => nState);
+		
+	10://Marquee Mode
+		fMarquee(controls := controller);
+			
+	20://Lamp Check
+		fbLampCheck(controls := controller);
+		
+	30://Game Mode
+		game(beckhoffColor := cRed,
+			txtColor := cBlue,
+			controls := controller);
+	40: // Doom Mode
+		IF NOT bDoomLaunched THEN
+			startDoom(
+				NETID    := '',   // local machine
+				PATHSTR  := 'C:\LED_Doom\run_doom.bat',
+				DIRNAME  := 'C:\LED_Doom',
+				COMNDLINE:= '',
+				START    := TRUE,
+				TMOUT    := T#5S
+			);
+			bDoomLaunched := TRUE;
+		END_IF
+		startDoom(START := FALSE);  // complete the edge
+		IF NOT startDoom.BUSY AND NOT startDoom.ERR THEN
+			doom();
+		END_IF
+END_CASE
+
+
+
+//Cyclic Runs
+//XBOX Controller Update
+XboxController.Cycle();
+//check to see if the controller is connected
+bIsConnected := XboxController.P_Status.bConnected;
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

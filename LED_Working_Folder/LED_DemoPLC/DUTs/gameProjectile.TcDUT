@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <DUT Name="gameProjectile" Id="{70e10fe1-12b0-4a93-aa96-091b41207b06}">
+    <Declaration><![CDATA[TYPE gameProjectile :
+STRUCT
+	active : BOOL;
+	row : INT;
+	col : INT;
+	color : UDINT;
+	muzzleBlast : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

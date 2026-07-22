@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <DUT Name="gameShapes" Id="{afef6941-744f-4efb-bc4b-d4396ecd27f5}">
+    <Declaration><![CDATA[TYPE gameShapes :
+STRUCT
+	alien1 : ARRAY [0..4] OF ARRAY [0..4] OF  UDINT;
+	alien2 : ARRAY [0..4] OF ARRAY [0..4] OF  UDINT;
+	hero : ARRAY [0..2] OF ARRAY [0..4] OF UDINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

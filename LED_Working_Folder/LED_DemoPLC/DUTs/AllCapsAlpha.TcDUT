@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <DUT Name="AllCapsAlpha" Id="{adc76a3f-4931-4bfe-aaaf-6b854233a9c5}">
+    <Declaration><![CDATA[TYPE AllCapsAlpha :
+STRUCT
+	Acap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Bcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Ccap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Dcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Ecap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Fcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Gcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Hcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Icap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Jcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Kcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Lcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Mcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Ncap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Ocap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Pcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Qcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Rcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Scap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Tcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Ucap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Vcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Wcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Xcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Ycap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	Zcap : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num0 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num1 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num2 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num3 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num4 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num5 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num6 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num7 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num8 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	num9 : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	colon : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	question : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

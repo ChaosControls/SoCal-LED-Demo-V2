@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <GVL Name="IO" Id="{960fbdf8-db92-4d4a-9d38-310bbaaf9d29}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	joyLeft AT %I* : BOOL;
+	joyRight AT %I* : BOOL;
+	joyUp AT %I* : BOOL;
+	joyDown AT %I* : BOOL;
+	A_button AT %I* : BOOL;
+	B_button AT %I* : BOOL;
+	X_button AT %I* : BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

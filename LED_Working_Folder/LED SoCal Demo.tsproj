@@ -1,0 +1,933 @@
+<?xml version="1.0"?>
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.25">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{43C9FD98-8240-C47D-542B-21AB8637F657}" IecBaseType="true" AutoDeleteType="true">ARRAY [0..7] OF UDINT</Name>
+			<BitSize>256</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000008}">UDINT</BaseType>
+			<ArrayInfo>
+				<LBound>0</LBound>
+				<Elements>8</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{18071995-0000-0000-0000-002000000004}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..3] OF BIT</Name>
+			<BitSize>4</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
+			<ArrayInfo>
+				<LBound>0</LBound>
+				<Elements>4</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{18071995-0000-0000-0000-002000000002}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..1] OF BIT</Name>
+			<BitSize>2</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
+			<ArrayInfo>
+				<LBound>0</LBound>
+				<Elements>2</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{18071995-0000-0000-0000-002000000005}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..4] OF BIT</Name>
+			<BitSize>5</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
+			<ArrayInfo>
+				<LBound>0</LBound>
+				<Elements>5</Elements>
+			</ArrayInfo>
+		</DataType>
+	</DataTypes>
+	<ImageDatas>
+		<ImageData Id="1000">424dd6020000000000003600000028000000100000000e0000000100180000000000a0020000c40e0000c40e00000000000000000000ff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000bfff00bfffc0c0c0808080c0c0c000ffffc0c0c000ffff808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000bfff00bfffc0c0c0808080c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000bfff00bfffc0c0c0808080c0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0ff0000c0c0c0ff0000808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000bfff00bfffc0c0c0808080c0c0c00000ffc0c0c00000ff808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000bfff00bfffc0c0c0808080c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000bfff00bfffc0c0c0808080c0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0008000c0c0c0008000808080ff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1001">424dd6020000000000003600000028000000100000000e0000000100180000000000a002000000000000000000000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ff808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000ffffc0c0c000ffff808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0ff0000c0c0c0ff0000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c00000ffc0c0c00000ff808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0008000c0c0c0008000808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1002">424dd6020000000000003600000028000000100000000e0000000100180000000000a0020000120b0000120b00000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ff808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000ffffc0c0c000ffff808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0ff0000c0c0c0ff0000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c00000ffc0c0c00000ff808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0008000c0c0c0008000808080ff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ff0000ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1003">424dd6020000000000003600000028000000100000000e0000000100180000000000a002000000000000000000000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ffff00ffff00ffff00ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1004">424dd6020000000000003600000028000000100000000e0000000100180000000000a0020000c40e0000c40e00000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ff808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c000ffffc0c0c000ffff808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0ff0000c0c0c0ff0000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c00000ffc0c0c00000ff808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0008000c0c0c0008000808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1005">424dd6020000000000003600000028000000100000000e0000000100180000000000a0020000c40e0000c40e00000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ff808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ff</ImageData>
+	</ImageDatas>
+	<Project ProjectGUID="{536295E0-0B01-481A-B323-9F1100EF8265}" TargetNetId="10.0.0.29.1.1" Target64Bit="true" ShowHideConfigurations="#x6">
+		<System>
+			<Settings MaxCpus="4">
+				<Cpu CpuId="2" BaseTime="5000"/>
+				<Cpu CpuId="3" BaseTime="5000"/>
+				<IoIdleTask Priority="1" CycleTime="5000" Affinity="#x00000004"/>
+			</Settings>
+			<Licenses>
+				<Target>
+					<ManualSelect>{99A3CF49-FFBF-49D4-BA30-F4C0593B5161}</ManualSelect>
+					<ManualSelect>{AC534BD2-49E1-4025-9C78-0BC8AE4A36A9}</ManualSelect>
+				</Target>
+			</Licenses>
+			<Tasks>
+				<Task Id="3" Priority="2" CycleTime="25000" AmsPort="350" Affinity="#x00000008" AdtTasks="true">
+					<Name>PlcTask</Name>
+				</Task>
+				<Task Id="4" Priority="20" CycleTime="100000" AmsPort="351" AdtTasks="true">
+					<Name>PlcTask1</Name>
+				</Task>
+			</Tasks>
+		</System>
+		<Plc>
+			<Project GUID="{5B1767DC-11EA-406B-B03A-B6B745DB1AB1}" Name="LED_DemoPLC" PrjFilePath="LED_DemoPLC\LED_DemoPLC.plcproj" TmcFilePath="LED_DemoPLC\LED_DemoPLC.tmc" ReloadTmc="true" AmsPort="852" FileArchiveSettings="#x000e" SymbolicMapping="true">
+				<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{D9FF56CF-A24B-C630-9BE3-BBC6AAA385F3}" TmcPath="LED_DemoPLC\LED_DemoPLC.tmc">
+					<Name>LED_DemoPLC Instance</Name>
+					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+					<Vars VarGrpType="2" AreaNo="1">
+						<Name>PlcTask Outputs</Name>
+						<Var>
+							<Name>LED.slot1.bExecute</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot1.bSend</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot1.bUpdate</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot1.bWrite</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot1.nIndex</Name>
+							<Type>USINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot1.nElement</Name>
+							<Type GUID="{43C9FD98-8240-C47D-542B-21AB8637F657}">ARRAY [0..7] OF UDINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.bExecute</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.bSend</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.bUpdate</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.bWrite</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.nIndex</Name>
+							<Type>USINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.nElement</Name>
+							<Type GUID="{43C9FD98-8240-C47D-542B-21AB8637F657}">ARRAY [0..7] OF UDINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.bExecute</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.bSend</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.bUpdate</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.bWrite</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.nIndex</Name>
+							<Type>USINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.nElement</Name>
+							<Type GUID="{43C9FD98-8240-C47D-542B-21AB8637F657}">ARRAY [0..7] OF UDINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.bExecute</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.bSend</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.bUpdate</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.bWrite</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.nIndex</Name>
+							<Type>USINT</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.nElement</Name>
+							<Type GUID="{43C9FD98-8240-C47D-542B-21AB8637F657}">ARRAY [0..7] OF UDINT</Type>
+						</Var>
+					</Vars>
+					<Vars VarGrpType="1">
+						<Name>PlcTask Inputs</Name>
+						<Var>
+							<Name>IO.joyLeft</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>IO.joyRight</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>IO.joyUp</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>IO.joyDown</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>IO.A_button</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>IO.B_button</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>IO.X_button</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot1.bBusy</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot2.bBusy</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot3.bBusy</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>LED.slot4.bBusy</Name>
+							<Type>BOOL</Type>
+						</Var>
+					</Vars>
+					<Contexts>
+						<Context>
+							<Id>0</Id>
+							<Name>PlcTask</Name>
+							<ManualConfig>
+								<OTCID>#x02010030</OTCID>
+							</ManualConfig>
+							<Priority>2</Priority>
+							<CycleTime>2500000</CycleTime>
+						</Context>
+					</Contexts>
+					<JsonDynPous><![CDATA[null]]></JsonDynPous>
+					<TaskPouOids>
+						<TaskPouOid Prio="2" OTCID="#x08502041"/>
+					</TaskPouOids>
+				</Instance>
+			</Project>
+			<PlcAuxTask Affinity="#x00000008"/>
+		</Plc>
+		<Io>
+			<Device Id="3" DevType="111" DevFlags="#x0003" AmsPort="28675" AmsNetId="10.0.0.29.4.1" RemoteName="Device 3 (EtherCAT)" InfoImageId="3">
+				<Name>Device 3 (EtherCAT)</Name>
+				<AddressInfo>
+					<Pnp>
+						<DeviceDesc>EtherCAT (TwinCAT-Intel PCI Ethernet Adapter (Gigab</DeviceDesc>
+						<DeviceName>\DEVICE\{B9A99DED-42BE-4B7E-AEBF-084F9FA46F9F}</DeviceName>
+						<DeviceData>00010548f479</DeviceData>
+					</Pnp>
+				</AddressInfo>
+				<Image Id="2" AddrType="9" ImageType="3">
+					<Name>Image</Name>
+				</Image>
+				<Box Id="6" BoxType="9099">
+					<Name>Term 6 (EK1100)</Name>
+					<ImageId>1000</ImageId>
+					<EtherCAT SlaveType="1" PdiType="#x0d00" CycleMBoxPollingTime="0" VendorId="#x00000002" ProductCode="#x044c2c52" RevisionNo="#x00120000" PortPhys="305" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EK1100 EtherCAT Coupler (2A E-Bus)" Desc="EK1100" PortABoxInfo="#x00ffffff"/>
+					<Box Id="7" BoxType="9099" BoxFlags="#x00000020">
+						<Name>Term 7 (EL2574)</Name>
+						<ImageId>1001</ImageId>
+						<EtherCAT SlaveType="2" PdiType="#x0005" MboxDataLinkLayer="true" StateMBoxPolling="true" CycleMBoxPollingTime="0" CoeType="39" FoeType="1" VendorId="#x00000002" ProductCode="#x0a0e3052" RevisionNo="#x00100000" InfoDataAddr="true" TimeoutMailbox2="2000" DownloadSlotCfg="true" CheckRevisionNoType="3" PortPhys="51" DownloadSlotCfgIP="true" SdoUploadWithMaxLength="true" MaxSlotCount="4" MaxSlotGroupCount="1" SlotPdoIncrement="16" SlotIndexIncrement="16" Type="EL2574 4 Ch. Pixel LED Controller" Desc="EL2574" PortABoxInfo="#x01000006">
+							<SyncMan>001080002600010001000000800080008000001026010000</SyncMan>
+							<SyncMan>801080002200010002000000800080008000801022010000</SyncMan>
+							<SyncMan>001188002400010003000000000000000c00001124010000</SyncMan>
+							<SyncMan>e01308002000010004000000000000000200e01320010000</SyncMan>
+							<Fmmu>0000000000000000001100020100000001000000000000000000000000000000</Fmmu>
+							<Fmmu>0000000000000000e01300010100000002000000000000000000000000000000</Fmmu>
+							<Fmmu>00000000000000000d0800010100000003000000000000000000000000000000</Fmmu>
+							<BootStrapData>0010f400f410f400</BootStrapData>
+							<MBoxUserCmdData>004003000c0000000000000003000000000000000000000000000000000000002081f001040000000000100000</MBoxUserCmdData>
+							<MBoxUserCmdData>004003000a0000001f000000030010000000000000000000000000000000000020f31005020000000100456e61626c6520446961674d65737361676520617320656d657267656e637900</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000c0000001000000003000000040009030000000000000000000000002030801f04000000cdcccc3d4272696768746e657373205363616c6500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000c0000001000000003000000030009030000000000000000000000002020801f04000000cdcccc3d4272696768746e657373205363616c6500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000c0000001000000003000000020009030000000000000000000000002010801f04000000cdcccc3d4272696768746e657373205363616c6500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000a0000000f0000000300000003000903000000000000000000000000202080110200000000024e756d626572204f6620506978656c00</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000a0000000f0000000300000004000903000000000000000000000000203080110200000000024e756d626572204f6620506978656c00</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000900000009000000030000000300090300000000000000000000000020208012010000001b43686970205479706500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000900000009000000030000000400090300000000000000000000000020308012010000001b43686970205479706500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000c0000001000000003000000010009030000000000000000000000002000801f04000000cdcccc3d4272696768746e657373205363616c6500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000900000009000000030000000200090300000000000000000000000020108012010000001b43686970205479706500</MBoxUserCmdData>
+							<MBoxUserCmdData>020003000a0000000f0000000300000002000903000000000000000000000000201080110200000000024e756d626572204f6620506978656c00</MBoxUserCmdData>
+							<Pdo Name="Status Channel 1" Index="#x1a00" Flags="#x0291" SyncMan="3">
+								<Entry Name="Status__Busy" Index="#x6000" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Transmit" Index="#x6000" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Send Acknowledge" Index="#x6000" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Update Acknowledge" Index="#x6000" Sub="#x04" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Acknowledge" Index="#x6000" Sub="#x05" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Reject" Index="#x6000" Sub="#x06" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Warning" Index="#x6000" Sub="#x0b" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Error" Index="#x6000" Sub="#x0c" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000002}">ARRAY [0..1] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Input Cycle Counter" Index="#x6000" Sub="#x0f" Flags="#x00001000">
+									<Type>BIT2</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Control Channel 1" Index="#x1600" InOut="1" Flags="#x0290">
+								<Entry Name="Control__Execute" Index="#x7000" Sub="#x01" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Send" Index="#x7000" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Update" Index="#x7000" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000005}">ARRAY [0..4] OF BIT</Type>
+								</Entry>
+								<Entry Name="Control__Command" Index="#x7000" Sub="#x09" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Index" Index="#x7000" Sub="#x11" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Length" Index="#x7000" Sub="#x12" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Parameter" Index="#x7000" Sub="#x13" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Red" Index="#x7000" Sub="#x21" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Green" Index="#x7000" Sub="#x22" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Blue" Index="#x7000" Sub="#x23" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__White" Index="#x7000" Sub="#x24" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Extended Channel 1" Index="#x1601" InOut="1" Flags="#x0290" SyncMan="2">
+								<Entry Name="Extended Control__Execute" Index="#x7001" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Send" Index="#x7001" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Update" Index="#x7001" Sub="#x03">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Write" Index="#x7001" Sub="#x04">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Index" Index="#x7001" Sub="#x09">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 0" Index="#x7001" Sub="#x11">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 1" Index="#x7001" Sub="#x12" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 2" Index="#x7001" Sub="#x13">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 3" Index="#x7001" Sub="#x14" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 4" Index="#x7001" Sub="#x15" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 5" Index="#x7001" Sub="#x16">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 6" Index="#x7001" Sub="#x17">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 7" Index="#x7001" Sub="#x18">
+									<Type>UDINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Status Channel 2" Index="#x1a10" Flags="#x0291" SyncMan="3">
+								<Entry Name="Status__Busy" Index="#x6010" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Transmit" Index="#x6010" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Send Acknowledge" Index="#x6010" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Update Acknowledge" Index="#x6010" Sub="#x04" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Acknowledge" Index="#x6010" Sub="#x05" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Reject" Index="#x6010" Sub="#x06" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Warning" Index="#x6010" Sub="#x0b" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Error" Index="#x6010" Sub="#x0c" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000002}">ARRAY [0..1] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Input Cycle Counter" Index="#x6010" Sub="#x0f" Flags="#x00001000">
+									<Type>BIT2</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Control Channel 2" Index="#x1610" InOut="1" Flags="#x0290">
+								<Entry Name="Control__Execute" Index="#x7010" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Send" Index="#x7010" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Update" Index="#x7010" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000005}">ARRAY [0..4] OF BIT</Type>
+								</Entry>
+								<Entry Name="Control__Command" Index="#x7010" Sub="#x09" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Index" Index="#x7010" Sub="#x11" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Length" Index="#x7010" Sub="#x12" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Parameter" Index="#x7010" Sub="#x13" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Red" Index="#x7010" Sub="#x21" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Green" Index="#x7010" Sub="#x22" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Blue" Index="#x7010" Sub="#x23" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__White" Index="#x7010" Sub="#x24" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Extended Channel 2" Index="#x1611" InOut="1" Flags="#x0290" SyncMan="2">
+								<Entry Name="Extended Control__Execute" Index="#x7011" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Send" Index="#x7011" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Update" Index="#x7011" Sub="#x03">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Write" Index="#x7011" Sub="#x04">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Index" Index="#x7011" Sub="#x09">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 0" Index="#x7011" Sub="#x11">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 1" Index="#x7011" Sub="#x12">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 2" Index="#x7011" Sub="#x13">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 3" Index="#x7011" Sub="#x14">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 4" Index="#x7011" Sub="#x15">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 5" Index="#x7011" Sub="#x16">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 6" Index="#x7011" Sub="#x17">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 7" Index="#x7011" Sub="#x18">
+									<Type>UDINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Status Channel 1" Index="#x1a20" Flags="#x0291" SyncMan="3">
+								<Entry Name="Status__Busy" Index="#x6020" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Transmit" Index="#x6020" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Send Acknowledge" Index="#x6020" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Update Acknowledge" Index="#x6020" Sub="#x04" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Acknowledge" Index="#x6020" Sub="#x05" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Reject" Index="#x6020" Sub="#x06" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Warning" Index="#x6020" Sub="#x0b" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Error" Index="#x6020" Sub="#x0c" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000002}">ARRAY [0..1] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Input Cycle Counter" Index="#x6020" Sub="#x0f" Flags="#x00001000">
+									<Type>BIT2</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Control Channel 1" Index="#x1620" InOut="1" Flags="#x0290">
+								<Entry Name="Control__Execute" Index="#x7020" Sub="#x01" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Send" Index="#x7020" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Update" Index="#x7020" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000005}">ARRAY [0..4] OF BIT</Type>
+								</Entry>
+								<Entry Name="Control__Command" Index="#x7020" Sub="#x09" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Index" Index="#x7020" Sub="#x11" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Length" Index="#x7020" Sub="#x12" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Parameter" Index="#x7020" Sub="#x13" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Red" Index="#x7020" Sub="#x21" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Green" Index="#x7020" Sub="#x22" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Blue" Index="#x7020" Sub="#x23" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__White" Index="#x7020" Sub="#x24" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Extended Channel 1" Index="#x1621" InOut="1" Flags="#x0290" SyncMan="2">
+								<Entry Name="Extended Control__Execute" Index="#x7021" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Send" Index="#x7021" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Update" Index="#x7021" Sub="#x03">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Write" Index="#x7021" Sub="#x04">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Index" Index="#x7021" Sub="#x09">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 0" Index="#x7021" Sub="#x11" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 1" Index="#x7021" Sub="#x12" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 2" Index="#x7021" Sub="#x13" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 3" Index="#x7021" Sub="#x14" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 4" Index="#x7021" Sub="#x15" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 5" Index="#x7021" Sub="#x16" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 6" Index="#x7021" Sub="#x17" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 7" Index="#x7021" Sub="#x18" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Status Channel 2" Index="#x1a30" Flags="#x0291" SyncMan="3">
+								<Entry Name="Status__Busy" Index="#x6030" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Transmit" Index="#x6030" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Send Acknowledge" Index="#x6030" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Update Acknowledge" Index="#x6030" Sub="#x04" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Acknowledge" Index="#x6030" Sub="#x05" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Command Reject" Index="#x6030" Sub="#x06" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Warning" Index="#x6030" Sub="#x0b" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__Error" Index="#x6030" Sub="#x0c" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Status__">
+									<Type GUID="{18071995-0000-0000-0000-002000000002}">ARRAY [0..1] OF BIT</Type>
+								</Entry>
+								<Entry Name="Status__Input Cycle Counter" Index="#x6030" Sub="#x0f" Flags="#x00001000">
+									<Type>BIT2</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Control Channel 2" Index="#x1630" InOut="1" Flags="#x0290">
+								<Entry Name="Control__Execute" Index="#x7030" Sub="#x01" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Send" Index="#x7030" Sub="#x02" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__Update" Index="#x7030" Sub="#x03" Flags="#x00001000">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000005}">ARRAY [0..4] OF BIT</Type>
+								</Entry>
+								<Entry Name="Control__Command" Index="#x7030" Sub="#x09" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Index" Index="#x7030" Sub="#x11" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Length" Index="#x7030" Sub="#x12" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Parameter" Index="#x7030" Sub="#x13" Flags="#x00001000">
+									<Type>UINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Red" Index="#x7030" Sub="#x21" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Green" Index="#x7030" Sub="#x22" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__Blue" Index="#x7030" Sub="#x23" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Control__Color__White" Index="#x7030" Sub="#x24" Flags="#x00001000">
+									<Type>USINT</Type>
+								</Entry>
+							</Pdo>
+							<Pdo Name="Extended Channel 2" Index="#x1631" InOut="1" Flags="#x0290" SyncMan="2">
+								<Entry Name="Extended Control__Execute" Index="#x7031" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Send" Index="#x7031" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Update" Index="#x7031" Sub="#x03">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Write" Index="#x7031" Sub="#x04">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__">
+									<Type GUID="{18071995-0000-0000-0000-002000000004}">ARRAY [0..3] OF BIT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Index" Index="#x7031" Sub="#x09">
+									<Type>USINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 0" Index="#x7031" Sub="#x11" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 1" Index="#x7031" Sub="#x12" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 2" Index="#x7031" Sub="#x13" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 3" Index="#x7031" Sub="#x14" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 4" Index="#x7031" Sub="#x15" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 5" Index="#x7031" Sub="#x16" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 6" Index="#x7031" Sub="#x17" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+								<Entry Name="Extended Control__Segment__Element 7" Index="#x7031" Sub="#x18" Flags="#x00001000">
+									<Type>UDINT</Type>
+								</Entry>
+							</Pdo>
+							<Slot Name="Slot Group 1 [2, 10], Slot 1" ImageId="1002">
+								<SlotData>0000010001001600100000001000000000000000000000000000000000000000</SlotData>
+								<ModuleIdent>0</ModuleIdent>
+								<ModuleIdent>2574</ModuleIdent>
+								<ModuleIdent>526862</ModuleIdent>
+								<Module Id="#x03090001" Type="ALED" Class="">
+									<Name>SlotGroup 1 (Slot 1, 2) (2xASYNC)</Name>
+									<ImageId>549</ImageId>
+									<ModuleData>020000000e0a0000000004000000000001000000000000000000000000000000</ModuleData>
+									<PdoIndex>6656</PdoIndex>
+									<PdoIndex>5632</PdoIndex>
+									<PdoIndex>5633</PdoIndex>
+									<CoeProfile ProfileNo="#x01041389"/>
+								</Module>
+							</Slot>
+							<Slot Name="Slot Group 1 [2, 10], Slot 2" ImageId="1002">
+								<SlotData>0000010001001600100000001000000000000000000000000000000000000000</SlotData>
+								<ModuleIdent>0</ModuleIdent>
+								<ModuleIdent>2574</ModuleIdent>
+								<Module Id="#x03090002" Type="ALED" Class="">
+									<Name>SlotGroup 1 (Slot 1, 2) (2xASYNC)</Name>
+									<ImageId>549</ImageId>
+									<ModuleData>020000000e0a0000000004000000000002000000000000000000000000000000</ModuleData>
+									<PdoIndex>6672</PdoIndex>
+									<PdoIndex>5648</PdoIndex>
+									<PdoIndex>5649</PdoIndex>
+									<CoeProfile ProfileNo="#x01041389"/>
+								</Module>
+							</Slot>
+							<Slot Name="Slot Group 2 [5, 13], Slot 1" ImageId="1002">
+								<SlotData>0100010001001600100000001000000000000000000000000000000000000000</SlotData>
+								<ModuleIdent>0</ModuleIdent>
+								<ModuleIdent>2574</ModuleIdent>
+								<ModuleIdent>526862</ModuleIdent>
+								<Module Id="#x03090003" Type="ALED" Class="">
+									<Name>SlotGroup 2 (Slot 3, 4) (2xASYNC)</Name>
+									<ImageId>549</ImageId>
+									<ModuleData>020000000e0a0000000004000000000001000000000000000000000000000000</ModuleData>
+									<PdoIndex>6688</PdoIndex>
+									<PdoIndex>5664</PdoIndex>
+									<PdoIndex>5665</PdoIndex>
+									<CoeProfile ProfileNo="#x01041389"/>
+								</Module>
+							</Slot>
+							<Slot Name="Slot Group 2 [5, 13], Slot 2" ImageId="1002">
+								<SlotData>0100010001001600100000001000000000000000000000000000000000000000</SlotData>
+								<ModuleIdent>0</ModuleIdent>
+								<ModuleIdent>2574</ModuleIdent>
+								<Module Id="#x03090004" Type="ALED" Class="">
+									<Name>SlotGroup 2 (Slot 3, 4) (2xASYNC)</Name>
+									<ImageId>549</ImageId>
+									<ModuleData>020000000e0a0000000004000000000002000000000000000000000000000000</ModuleData>
+									<PdoIndex>6704</PdoIndex>
+									<PdoIndex>5680</PdoIndex>
+									<PdoIndex>5681</PdoIndex>
+									<CoeProfile ProfileNo="#x01041389"/>
+								</Module>
+							</Slot>
+							<SlotGroupData Name="SlotGroup 1 (Slot 1, 2)" ImageId="1001">
+								<SlotGroup>0</SlotGroup>
+								<ModuleGroupData Name="1 Channel Asynchronous" Type="1xASYNC" Class="Digital Output" ImageId="1002">
+									<Id>8193</Id>
+									<ModuleIdent>2574</ModuleIdent>
+									<ModuleIdent>0</ModuleIdent>
+								</ModuleGroupData>
+								<ModuleGroupData Name="1 Channel Synchronous" Type="1xSYNC" Class="Digital Output" ImageId="1002">
+									<Id>8194</Id>
+									<ModuleIdent>526862</ModuleIdent>
+									<ModuleIdent>0</ModuleIdent>
+								</ModuleGroupData>
+								<ModuleGroupData Name="2 Channel Asynchronous" Type="2xASYNC" Class="Digital Output" ImageId="1002">
+									<Id>8195</Id>
+									<ModuleIdent>2574</ModuleIdent>
+									<ModuleIdent>2574</ModuleIdent>
+								</ModuleGroupData>
+								<ModuleGroupData Name="Empty" Type="EMPTY2" Class="Empty" ImageId="1003">
+									<Id>258</Id>
+									<ModuleIdent>0</ModuleIdent>
+									<ModuleIdent>0</ModuleIdent>
+								</ModuleGroupData>
+							</SlotGroupData>
+							<SlotGroupData Name="SlotGroup 2 (Slot 3, 4)" ImageId="1001">
+								<SlotGroup>1</SlotGroup>
+								<ModuleGroupData Name="1 Channel Asynchronous" Type="1xASYNC" Class="Digital Output" ImageId="1002">
+									<Id>8193</Id>
+									<ModuleIdent>2574</ModuleIdent>
+									<ModuleIdent>0</ModuleIdent>
+								</ModuleGroupData>
+								<ModuleGroupData Name="1 Channel Synchronous" Type="1xSYNC" Class="Digital Output" ImageId="1002">
+									<Id>8194</Id>
+									<ModuleIdent>526862</ModuleIdent>
+									<ModuleIdent>0</ModuleIdent>
+								</ModuleGroupData>
+								<ModuleGroupData Name="2 Channel Asynchronous" Type="2xASYNC" Class="Digital Output" ImageId="1002">
+									<Id>8195</Id>
+									<ModuleIdent>2574</ModuleIdent>
+									<ModuleIdent>2574</ModuleIdent>
+								</ModuleGroupData>
+								<ModuleGroupData Name="Empty" Type="EMPTY2" Class="Empty" ImageId="1003">
+									<Id>258</Id>
+									<ModuleIdent>0</ModuleIdent>
+									<ModuleIdent>0</ModuleIdent>
+								</ModuleGroupData>
+							</SlotGroupData>
+						</EtherCAT>
+					</Box>
+					<Box Id="3" BoxType="9099">
+						<Name>Term 3 (EL9512)</Name>
+						<ImageId>1004</ImageId>
+						<EtherCAT SlaveType="1" PdiType="#x0104" CycleMBoxPollingTime="0" VendorId="#x00000002" ProductCode="#x25283052" RevisionNo="#x00120000" RepeatSupport="true" PortPhys="51" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EL9512 Power supply terminal 12V" Desc="EL9512" PortABoxInfo="#x01000007">
+							<SyncMan>001001000000010004000000000000000000001000000000</SyncMan>
+							<Fmmu>0000000000000000001000010100000002000000000000000000000000000000</Fmmu>
+							<Pdo Name="Status Uo" Index="#x1a00" Flags="#x0011" SyncMan="0">
+								<Entry Name="Power OK" Index="#x6000" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Overload" Index="#x6000" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+							</Pdo>
+						</EtherCAT>
+					</Box>
+					<Box Id="4" BoxType="9099">
+						<Name>Term 4 (EL9512)</Name>
+						<ImageId>1004</ImageId>
+						<EtherCAT SlaveType="1" PdiType="#x0104" CycleMBoxPollingTime="0" VendorId="#x00000002" ProductCode="#x25283052" RevisionNo="#x00120000" RepeatSupport="true" PortPhys="51" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EL9512 Power supply terminal 12V" Desc="EL9512" PortABoxInfo="#x01000003">
+							<SyncMan>001001000000010004000000000000000000001000000000</SyncMan>
+							<Fmmu>0000000000000000001000010100000002000000000000000000000000000000</Fmmu>
+							<Pdo Name="Status Uo" Index="#x1a00" Flags="#x0011" SyncMan="0">
+								<Entry Name="Power OK" Index="#x6000" Sub="#x01">
+									<Type>BIT</Type>
+								</Entry>
+								<Entry Name="Overload" Index="#x6000" Sub="#x02">
+									<Type>BIT</Type>
+								</Entry>
+							</Pdo>
+						</EtherCAT>
+					</Box>
+					<Box Id="11" BoxType="9099">
+						<Name>Term 11 (EL9011)</Name>
+						<ImageId>1005</ImageId>
+						<EtherCAT CycleMBoxPollingTime="0" VendorId="#x00000002" ProductCode="#x23333050" InfoDataState="false" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EL9011 End Terminal" Desc="EL9011" PortABoxInfo="#x01000004"/>
+					</Box>
+				</Box>
+				<EtherCAT/>
+			</Device>
+		</Io>
+	</Project>
+	<Mappings>
+		<MappingInfo Identifier="{00000000-2041-0850-4020-500820000403}" Id="#x02030010"/>
+		<OwnerA Name="TIPC^LED_DemoPLC^LED_DemoPLC Instance">
+			<OwnerB Name="TIID^Device 3 (EtherCAT)^Term 6 (EK1100)^Term 7 (EL2574)">
+				<Link VarA="PlcTask Inputs^LED.slot1.bBusy" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Status Channel 1^Status^Busy"/>
+				<Link VarA="PlcTask Inputs^LED.slot2.bBusy" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Status Channel 2^Status^Busy"/>
+				<Link VarA="PlcTask Inputs^LED.slot3.bBusy" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Status Channel 1^Status^Busy"/>
+				<Link VarA="PlcTask Inputs^LED.slot4.bBusy" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Status Channel 2^Status^Busy"/>
+				<Link VarA="PlcTask Outputs^LED.slot1.bExecute" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 1^Extended Control^Execute"/>
+				<Link VarA="PlcTask Outputs^LED.slot1.bSend" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 1^Extended Control^Send"/>
+				<Link VarA="PlcTask Outputs^LED.slot1.bUpdate" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 1^Extended Control^Update"/>
+				<Link VarA="PlcTask Outputs^LED.slot1.bWrite" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 1^Extended Control^Write"/>
+				<Link VarA="PlcTask Outputs^LED.slot1.nElement" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 1^Extended Control^Segment"/>
+				<Link VarA="PlcTask Outputs^LED.slot1.nIndex" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 1^Extended Control^Index"/>
+				<Link VarA="PlcTask Outputs^LED.slot2.bExecute" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 2^Extended Control^Execute"/>
+				<Link VarA="PlcTask Outputs^LED.slot2.bSend" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 2^Extended Control^Send"/>
+				<Link VarA="PlcTask Outputs^LED.slot2.bUpdate" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 2^Extended Control^Update"/>
+				<Link VarA="PlcTask Outputs^LED.slot2.bWrite" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 2^Extended Control^Write"/>
+				<Link VarA="PlcTask Outputs^LED.slot2.nElement" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 2^Extended Control^Segment"/>
+				<Link VarA="PlcTask Outputs^LED.slot2.nIndex" VarB="SlotGroup 1 (Slot 1, 2) (2xASYNC)^Extended Channel 2^Extended Control^Index"/>
+				<Link VarA="PlcTask Outputs^LED.slot3.bExecute" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 1^Extended Control^Execute"/>
+				<Link VarA="PlcTask Outputs^LED.slot3.bSend" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 1^Extended Control^Send"/>
+				<Link VarA="PlcTask Outputs^LED.slot3.bUpdate" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 1^Extended Control^Update"/>
+				<Link VarA="PlcTask Outputs^LED.slot3.bWrite" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 1^Extended Control^Write"/>
+				<Link VarA="PlcTask Outputs^LED.slot3.nElement" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 1^Extended Control^Segment"/>
+				<Link VarA="PlcTask Outputs^LED.slot3.nIndex" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 1^Extended Control^Index"/>
+				<Link VarA="PlcTask Outputs^LED.slot4.bExecute" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 2^Extended Control^Execute"/>
+				<Link VarA="PlcTask Outputs^LED.slot4.bSend" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 2^Extended Control^Send"/>
+				<Link VarA="PlcTask Outputs^LED.slot4.bUpdate" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 2^Extended Control^Update"/>
+				<Link VarA="PlcTask Outputs^LED.slot4.bWrite" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 2^Extended Control^Write"/>
+				<Link VarA="PlcTask Outputs^LED.slot4.nElement" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 2^Extended Control^Segment"/>
+				<Link VarA="PlcTask Outputs^LED.slot4.nIndex" VarB="SlotGroup 2 (Slot 3, 4) (2xASYNC)^Extended Channel 2^Extended Control^Index"/>
+			</OwnerB>
+		</OwnerA>
+	</Mappings>
+</TcSmProject>

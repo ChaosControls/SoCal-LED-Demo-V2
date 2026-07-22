@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+  <POU Name="fb_gifSelector" Id="{cc3ba59a-1e97-4074-a7b4-95a6adc16032}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_gifSelector
+VAR_INPUT
+	gifFilePath : STRING := 'C:\Gifs\summer.csv';
+	reload : BOOL;
+END_VAR
+VAR_OUTPUT
+	gifLoadComplete : BOOL := FALSE;
+	bBusy : BOOL;
+END_VAR
+VAR
+	gifToLED : fbGif_Buffer;
+	fCnt : INT := 0;
+	bRun : TOF;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[bRun(IN := reload, PT := T#5S);
+
+gifToLED(bload := bRun.Q, sFilePath := gifFilePath);
+
+IF fCnt <= gifToLED.nFrameCount AND gifToLED.bDone THEN
+
+	m2048.gMatrix[fCnt] := gifToLED.gifFrames[fCnt];
+	fCnt := fCnt + 1;
+	
+END_IF
+
+IF fCnt >= gifToLED.nFrameCount AND gifToLED.bDone THEN
+	m2048.tFrameCount := gifToLED.nFrameCount;
+	fCnt := 0;
+	gifLoadComplete := TRUE;
+END_IF
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

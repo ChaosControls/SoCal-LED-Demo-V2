@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <GVL Name="LED" Id="{853a3f3d-95a1-4c1f-b0aa-e9f4ebff73e0}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	slot1 : LED_SLOT;
+	slot2 : LED_SLOT;
+	slot3 : LED_SLOT;
+	slot4 : LED_SLOT;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

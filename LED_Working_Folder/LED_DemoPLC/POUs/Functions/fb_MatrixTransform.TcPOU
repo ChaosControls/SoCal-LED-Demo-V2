@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <POU Name="fb_MatrixTransform" Id="{2dfe3927-1abe-4a62-ae2f-1115895737fc}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_MatrixTransform
+VAR_INPUT
+	inMatrix : ARRAY[0..31] OF ARRAY[0..63] OF UDINT;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	iRow : SINT;
+	iCol : SINT;
+	spot : UINT;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+FOR iCol := 63 TO 49 BY -2 DO
+	FOR iRow := 0 TO 31 BY 1 DO 		
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol];
+		spot := spot +1;
+	END_FOR
+	FOR iRow := 31 TO 0 BY -1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol-1];
+		spot := spot +1;
+	END_FOR
+END_FOR
+
+
+FOR iCol := 47 TO 33 BY -2 DO
+	FOR iRow := 0 TO 31 BY 1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol];
+		spot := spot +1;
+	END_FOR
+	FOR iRow := 31 TO 0 BY -1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol-1];
+		spot := spot +1;
+	END_FOR
+END_FOR
+
+
+FOR iCol := 31 TO 17 BY -2 DO
+	FOR iRow := 0 TO 31 BY 1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol];
+		spot := spot +1;
+	END_FOR
+	FOR iRow := 31 TO 0 BY -1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol-1];
+		spot := spot +1;
+	END_FOR
+END_FOR
+ 
+
+FOR iCol := 15 TO 1 BY -2 DO
+	FOR iRow := 0 TO 31 BY 1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol];
+		spot := spot +1;
+	END_FOR
+	FOR iRow := 31 TO 0 BY -1 DO 
+		m2048.tMatrix[spot] := inMatrix[iRow][iCol-1];
+		spot := spot +1;
+	END_FOR
+END_FOR
+Spot := 0;]]></ST>
+    </Implementation>
+    <LineIds Name="fb_MatrixTransform">
+      <LineId Id="9" Count="0" />
+      <LineId Id="19" Count="1" />
+      <LineId Id="15" Count="0" />
+      <LineId Id="73" Count="0" />
+      <LineId Id="21" Count="0" />
+      <LineId Id="23" Count="1" />
+      <LineId Id="74" Count="0" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="25" Count="0" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="28" Count="3" />
+      <LineId Id="75" Count="0" />
+      <LineId Id="32" Count="2" />
+      <LineId Id="76" Count="0" />
+      <LineId Id="35" Count="1" />
+      <LineId Id="26" Count="0" />
+      <LineId Id="39" Count="3" />
+      <LineId Id="77" Count="0" />
+      <LineId Id="43" Count="2" />
+      <LineId Id="78" Count="0" />
+      <LineId Id="46" Count="1" />
+      <LineId Id="37" Count="0" />
+      <LineId Id="50" Count="3" />
+      <LineId Id="79" Count="0" />
+      <LineId Id="54" Count="2" />
+      <LineId Id="80" Count="2" />
+      <LineId Id="57" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

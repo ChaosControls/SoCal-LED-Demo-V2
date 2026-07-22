@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <POU Name="fb_GifLoader" Id="{36ca3182-41c9-46d5-bac0-82cb3e768260}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_GifLoader
+VAR_INPUT
+	// Location of the Csv that represents the gif to be loaded
+	gifFilePath : STRING := 'C:\Gifs\test1.csv';
+END_VAR
+VAR
+	gifToLED : fbGif_Buffer; // File Function that converts the csv to array matrix
+	gifLoadComplete : BOOL := FALSE; //
+	fCnt : INT := 0; // Counts the frames that were loaded from the gif (MAX 200)
+	bRun : BOOL := TRUE;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[gifToLED(bload := bRun, sFilePath := gifFilePath);	
+
+IF fCnt <= gifToLED.nFrameCount AND gifToLED.bDone THEN
+	bRun := FALSE;
+	m2048.gMatrix[fCnt] := gifToLED.gifFrames[fCnt];
+	fCnt := fCnt + 1;
+	
+END_IF
+
+IF fCnt >= gifToLED.nFrameCount AND gifToLED.bDone THEN
+	m2048.tFrameCount := gifToLED.nFrameCount;
+	bRun := FALSE;
+	fCnt := 0;
+	gifLoadComplete := TRUE;
+END_IF
+]]></ST>
+    </Implementation>
+    <LineIds Name="fb_GifLoader">
+      <LineId Id="19" Count="14" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

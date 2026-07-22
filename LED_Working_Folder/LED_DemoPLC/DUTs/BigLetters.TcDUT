@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <DUT Name="BigLetters" Id="{79bc0b2b-553d-458e-8384-170e6e6f8a2b}">
+    <Declaration><![CDATA[TYPE BigLetters :
+STRUCT
+	A : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	B : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	C : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	D : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	E : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	F : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	G : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	H : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	I : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	J : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	K : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	L : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	M : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	N : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	O : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	P : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	Q : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	Rr : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	Ss : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	T : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	U : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	V : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	W : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	X : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	Y : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	Z : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

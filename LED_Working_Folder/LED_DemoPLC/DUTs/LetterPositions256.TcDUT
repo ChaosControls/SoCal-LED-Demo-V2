@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <DUT Name="LetterPositions256" Id="{2a8f5793-fd8d-459f-94a3-838b6559ec97}">
+    <Declaration><![CDATA[TYPE LetterPositions256 :
+STRUCT
+	row1_space : ARRAY [1..8] OF INT := [1, 5, 9, 13, 17, 21, 25, 29];
+	row2_space : ARRAY [1..8] OF INT := [1, 5, 9, 13, 17, 21, 25, 29];
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

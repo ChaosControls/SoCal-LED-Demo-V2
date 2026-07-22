@@ -1,0 +1,2546 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.19">
+  <POU Name="fbBeckhoffMarquee" Id="{360259bd-aaf6-4719-a2bd-43f654154682}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fbBeckhoffMarquee
+VAR_INPUT
+	controls : gameControls;
+	nState : USINT :=0;
+	initBackground : BOOL := FALSE;
+END_VAR
+VAR
+	
+	capLtr : AllCapsAlpha;
+	txtBeckhoff : BigLetters;
+	
+	col1 : INT;
+	col2 : INT;
+	
+	runningLights : ARRAY [0..25] OF gameProjectile;
+	bInitLetters : BOOL := FALSE;
+	m : INT;
+	n : INT;
+	i : INT;
+	j : INT;
+	nL : INT;
+	timer5welcome : TON;
+	timer5date : TON;
+	getTimeDate : NT_GetTime;
+	currTime : TIMESTRUCT;
+	showTime : BOOL;
+	showWelcome : BOOL;
+	bHollywood : BOOL;
+	bRunningLights : BOOL;
+	minute : WORD;
+	day : WORD;
+	year : WORD;
+	
+	transform : FB_MatrixTransform; // Transforms matrix to single array for IO
+	gifToLoad : STRING;
+	gifLoader : fb_gifSelector;// used to load Gifs for marquee background
+	frameCount : INT := 0;
+	bRev : BOOL := FALSE;
+	initMonth : BOOL;
+	thisMonth : WORD;
+	reloadGif : BOOL;
+	
+	
+	bkgndToggle : BOOL;
+	bkgndState : INT := 0;
+	txtColorState : INT := 0;
+	lTxtColorState : INT := 0;
+	rTrigBackground : R_TRIG;
+	trigCatchBackground : BOOL;
+	rTrigRunLights : R_TRIG;
+	trigCatchRunLights : BOOL;
+	rTrigTxtColor : R_TRIG;
+	trigCatchTxtColor : BOOL;
+	rTrigLTxtColor : R_TRIG;
+	trigCatchLtxtColor : BOOL;
+	tpBackground : TP;
+	tpTxtColor : TP;
+	tpLTxtColor : TP;
+	tpRunLights : TP;
+    tDebounceTime : TIME := T#1S;
+	
+	
+	beckhoffColor : UDINT := 255;
+	txtColor : UDINT := 255;
+	whiteLtr : AllCapsAlpha;
+	loop : BOOL := TRUE;
+	tRow : INT;
+	lRow : INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF initBackground THEN
+	trigCatchTxtColor := trigCatchBackground := trigCatchLTxtColor := trigCatchRunLights := TRUE;
+	bkgndState := txtColorState := lTxtColorState := 0;
+	initBackground := TRUE;
+	
+END_IF
+
+CASE nState OF
+	0..63:
+				
+		LED.slot1.nIndex := nState;
+		LED.slot1.nElement[0]:= m2048.tMatrix[nState*8];
+		LED.slot1.nElement[1]:= m2048.tMatrix[(nState*8)+1];
+		LED.slot1.nElement[2]:= m2048.tMatrix[(nState*8)+2];
+		LED.slot1.nElement[3]:= m2048.tMatrix[(nState*8)+3];
+		LED.slot1.nElement[4]:= m2048.tMatrix[(nState*8)+4];
+		LED.slot1.nElement[5]:= m2048.tMatrix[(nState*8)+5];
+		LED.slot1.nElement[6]:= m2048.tMatrix[(nState*8)+6];
+		LED.slot1.nElement[7]:= m2048.tMatrix[(nState*8)+7];
+
+		LED.slot1.bWrite := 1;
+		LED.slot1.bExecute := NOT LED.slot1.bExecute; //transfer from PLC to pixelbuffer
+		
+		LED.slot2.nIndex := nState;
+		LED.slot2.nElement[0]:= m2048.tMatrix[(nState*8)+512];
+		LED.slot2.nElement[1]:= m2048.tMatrix[(nState*8)+513];
+		LED.slot2.nElement[2]:= m2048.tMatrix[(nState*8)+514];
+		LED.slot2.nElement[3]:= m2048.tMatrix[(nState*8)+515];
+		LED.slot2.nElement[4]:= m2048.tMatrix[(nState*8)+516];
+		LED.slot2.nElement[5]:= m2048.tMatrix[(nState*8)+517];
+		LED.slot2.nElement[6]:= m2048.tMatrix[(nState*8)+518];
+		LED.slot2.nElement[7]:= m2048.tMatrix[(nState*8)+519];
+
+		LED.slot2.bWrite := 1;
+		LED.slot2.bExecute := NOT LED.slot2.bExecute;
+		
+		LED.slot3.nIndex := nState;
+		LED.slot3.nElement[0]:= m2048.tMatrix[(nState*8)+1024];
+		LED.slot3.nElement[1]:= m2048.tMatrix[(nState*8)+1025];
+		LED.slot3.nElement[2]:= m2048.tMatrix[(nState*8)+1026];
+		LED.slot3.nElement[3]:= m2048.tMatrix[(nState*8)+1027];
+		LED.slot3.nElement[4]:= m2048.tMatrix[(nState*8)+1028];
+		LED.slot3.nElement[5]:= m2048.tMatrix[(nState*8)+1029];
+		LED.slot3.nElement[6]:= m2048.tMatrix[(nState*8)+1030];
+		LED.slot3.nElement[7]:= m2048.tMatrix[(nState*8)+1031];
+
+		LED.slot3.bWrite := 1;
+		LED.slot3.bExecute := NOT LED.slot3.bExecute;
+		
+		LED.slot4.nIndex := nState;
+		LED.slot4.nElement[0]:= m2048.tMatrix[(nState*8)+1536];
+		LED.slot4.nElement[1]:= m2048.tMatrix[(nState*8)+1537];
+		LED.slot4.nElement[2]:= m2048.tMatrix[(nState*8)+1538];
+		LED.slot4.nElement[3]:= m2048.tMatrix[(nState*8)+1539];
+		LED.slot4.nElement[4]:= m2048.tMatrix[(nState*8)+1540];
+		LED.slot4.nElement[5]:= m2048.tMatrix[(nState*8)+1541];
+		LED.slot4.nElement[6]:= m2048.tMatrix[(nState*8)+1542];
+		LED.slot4.nElement[7]:= m2048.tMatrix[(nState*8)+1543];
+
+		LED.slot4.bWrite := 1;
+		LED.slot4.bExecute := NOT LED.slot4.bExecute;
+			
+		
+		IF NOT LED.slot1.bBusy AND NOT LED.slot2.bBusy AND NOT LED.slot3.bBusy AND NOT LED.slot4.bBusy THEN
+			LED.slot1.bUpdate := 0;
+			LED.slot2.bUpdate := 0;
+			LED.slot3.bUpdate := 0;
+			LED.slot4.bUpdate := 0;
+			nState := nState + 1;
+		END_IF
+		
+		IF nState = 64 THEN
+			LED.slot1.bUpdate := 1; //update from pixelbuffer to framebuffer
+			LED.slot1.bSend := 1; //update from framebuffer to LEDs (usually only cyclic (every 250 ms)
+			LED.slot2.bUpdate := 1;
+			LED.slot2.bSend := 1;
+			LED.slot3.bUpdate := 1;
+			LED.slot3.bSend := 1;
+			LED.slot4.bUpdate := 1;
+			LED.slot4.bSend := 1;
+		END_IF
+	64:
+		LED.slot1.bUpdate := 0; //update from pixelbuffer to framebuffer
+		LED.slot1.bSend := 0; //update from framebuffer to LEDs (usually only cyclic (every 250 ms)
+		LED.slot1.bExecute := NOT LED.slot1.bExecute; //transfer from PLC via pixelbuffer to framebuffer to LEDs (3 steps execute at once)
+		
+		LED.slot2.bUpdate := 0; //update from pixelbuffer to framebuffer
+		LED.slot2.bSend := 0; //update from framebuffer to LEDs (usually only cyclic (every 250 ms)
+		LED.slot2.bExecute := NOT LED.slot2.bExecute; //transfer from PLC via pixelbuffer to framebuffer to LEDs (3 steps execute at once)
+		
+		LED.slot3.bUpdate := 0; //update from pixelbuffer to framebuffer
+		LED.slot3.bSend := 0; //update from framebuffer to LEDs (usually only cyclic (every 250 ms)
+		LED.slot3.bExecute := NOT LED.slot3.bExecute; //transfer from PLC via pixelbuffer to framebuffer to LEDs (3 steps execute at once)
+		
+		LED.slot4.bUpdate := 0; //update from pixelbuffer to framebuffer
+		LED.slot4.bSend := 0; //update from framebuffer to LEDs (usually only cyclic (every 250 ms)
+		LED.slot4.bExecute := NOT LED.slot4.bExecute; //transfer from PLC via pixelbuffer to framebuffer to LEDs (3 steps execute at once)
+		
+		controls.xButton := FALSE;
+		controls.aButton := FALSE;
+		controls.bButton := FALSE;
+		nState := 0;	
+		
+		//Update Frame
+		UpdateMarquee(bEnable := TRUE);
+		aCombineMatrices();
+		transform(inMatrix := m2048.mMatrix);
+		
+		IF Loop THEN
+			IF NOT bRev THEN
+				frameCount := frameCount + 1;
+				IF frameCount >= m2048.tFrameCount - 1 THEN
+					bRev := TRUE;
+				END_IF
+			ELSE
+				frameCount := frameCount - 1;
+				IF frameCount = 0 THEN
+					bRev := FALSE;
+				END_IF
+			END_IF
+		ELSIF m2048.tFrameCount = 1 THEN
+			frameCount := 0;
+	
+		ELSE
+			frameCount := frameCount + 1;
+			IF frameCount > m2048.tFrameCount - 1 THEN
+				frameCount := 0;
+			END_IF
+		END_IF
+		IF frameCount < 0 THEN
+			frameCount := 0;
+		ELSIF frameCount > 300 THEN
+			frameCount := 300;
+		END_IF
+		trigCatchTxtColor := FALSE;
+		trigCatchBackground := FALSE;
+		trigCatchLTxtColor := FALSE;
+		trigCatchRunLights := FALSE;
+	99:
+		nState := 0;				
+
+END_CASE
+
+gifLoader(gifFilePath := gifToLoad, reload := reloadGif);
+IF gifLoader.gifLoadComplete THEN
+	reloadGif := FALSE;
+END_IF
+
+aButtonTriggers();]]></ST>
+    </Implementation>
+    <Action Name="aAlternateSubText" Id="{71bcc166-0a99-46b1-85cd-75cc0eeb57df}">
+      <Implementation>
+        <ST><![CDATA[//timer5welcome(IN := showWelcome, PT := T#5S);
+timer5date(IN := showTime, PT := T#5S);
+showTime := TRUE;
+
+IF timer5date.Q THEN
+	showTime := FALSE;
+	showWelcome := NOT showWelcome;
+END_IF
+
+IF showWelcome THEN
+	
+	FOR m := 29 TO 25 BY -1 DO
+		FOR n := 0 TO 63 BY 1 DO
+			m2048.mMatrix[m][n] := 0;
+		END_FOR
+	END_FOR
+	FOR m := 10 TO 6 BY -1 DO
+		FOR n := 0 TO 63 BY 1 DO
+			m2048.mMatrix[m][n] := 0;
+		END_FOR
+	END_FOR
+	aWriteLA();
+ELSE 
+	
+	FOR m := 29 TO 25 BY -1 DO
+		FOR n := 0 TO 63 BY 1 DO
+			m2048.mMatrix[m][n] := 0;
+		END_FOR
+	END_FOR
+	FOR m := 10 TO 6 BY -1 DO
+		FOR n := 0 TO 63 BY 1 DO
+			m2048.mMatrix[m][n] := 0;
+		END_FOR
+	END_FOR
+	aWriteTimeDate();
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aBackgroundSelect" Id="{81247607-d528-48c3-98e9-4acad41761e4}">
+      <Implementation>
+        <ST><![CDATA[//Turn the running lights on and off with the right bumber button
+IF trigCatchRunLights THEN
+	bRunningLights := NOT bRunningLights;
+END_IF
+
+//Change the Main Text Color with B button
+
+//PixelColor = (blue * 65536) + (Green * 256) + Red
+IF trigCatchTxtColor THEN
+	CASE txtColorState OF
+		0://Default do nothing	
+			txtColorState := 1;
+	
+		1://WHITE	
+			beckhoffColor := (255 * 65536) + (255 * 256) + 255;
+			bInitLetters := FALSE;
+			txtColorState := 2;
+		2://BLACK
+			beckhoffColor := 1;
+			bInitLetters := FALSE;
+			txtColorState := 3;
+		3://RED
+			beckhoffColor := 255;
+			bInitLetters := FALSE;
+			txtColorState := 4;
+		4://BLUE
+			beckhoffColor := (255 * 65536);
+			bInitLetters := FALSE;
+			txtColorState := 5;
+		5://GREEN
+			beckhoffColor := (255 * 256);
+			bInitLetters := FALSE;
+			txtColorState := 6;
+		6://YELLOW
+			beckhoffColor := (255 * 256) + 255;
+			bInitLetters := FALSE;
+			txtColorState := 7;
+		7://TEAL
+			beckhoffColor := (255 * 65536) + (255 * 256);
+			bInitLetters := FALSE;
+			txtColorState := 8;
+		8://PURPLE
+			beckhoffColor := (255 * 65536) + 255;
+			bInitLetters := FALSE;
+			txtColorState := 9;
+		9://OFF
+			beckhoffColor := 0;
+			bInitLetters := FALSE;
+			txtColorState := 0;
+	END_CASE
+END_IF
+
+//Change the Sub Text color with X button
+
+//PixelColor = (blue * 65536) + (Green * 256) + Red
+IF trigCatchLTxtColor THEN
+	CASE lTxtColorState OF
+		0://Default do nothing	
+			lTxtColorState := 1;
+	
+		1://WHITE	
+			txtColor := (255 * 65536) + (255 * 256) + 255;
+			bInitLetters := FALSE;
+			lTxtColorState := 2;
+		2://BLACK
+			txtColor := 1;
+			bInitLetters := FALSE;
+			lTxtColorState := 3;
+		3://RED
+			txtColor := 255;
+			bInitLetters := FALSE;
+			lTxtColorState := 4;
+		4://BLUE
+			txtColor := (255 * 65536);
+			bInitLetters := FALSE;
+			lTxtColorState := 5;
+		5://GREEN
+			txtColor := (255 * 256);
+			bInitLetters := FALSE;
+			lTxtColorState := 6;
+		6://YELLOW
+			txtColor := (255 * 256) + 255;
+			bInitLetters := FALSE;
+			lTxtColorState := 7;
+		7://TEAL
+			txtColor := (255 * 65536) + (255 * 256);
+			bInitLetters := FALSE;
+			lTxtColorState := 8;
+		8://PURPLE
+			txtColor := (255 * 65536) + 255;
+			bInitLetters := FALSE;
+			lTxtColorState := 9;
+		9://OFF
+			txtColor := 0;
+			bInitLetters := FALSE;
+			lTxtColorState := 0;
+	END_CASE
+END_IF
+
+//Change the background with the press of the A button
+IF trigCatchBackground THEN
+	CASE bkgndState OF
+		0: //initial idle state - Hollywood Sign - BeckhoffHollywood5
+			gifToLoad := 'C:\Gifs\BeckhoffHollywood5.csv';
+			loop := FALSE;
+			//PixelColor = (blue * 65536) + (Green * 256) + Red
+			beckhoffColor := (255 * 65536) + (255 * 256) + 255;//white
+			txtColor := 255;//black
+			bInitLetters := FALSE;
+			bHollywood := TRUE;
+			bRunningLights := FALSE;
+			reloadGif := TRUE;	
+			bkgndState := 1;
+	
+		1: // Palm Tree Sunset - summer
+			gifToLoad := 'C:\Gifs\summer.csv';
+			loop := TRUE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;			
+			bkgndState := 2;
+			
+		2: // Ghost - ghost
+			gifToLoad := 'C:\Gifs\ghost.csv';
+			loop := TRUE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;	
+			bkgndState := 3;
+			
+		3: // Snow fall - snow1
+			gifToLoad := 'C:\Gifs\snow1.csv';
+			loop := FALSE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;			
+			bkgndState := 4;
+			
+		4: // Autumn - autumn2
+			gifToLoad := 'C:\Gifs\autumn2.csv';
+			loop := TRUE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;			
+			bkgndState := 5;
+			
+		5: // Fireworks - fireworks2
+			gifToLoad := 'C:\Gifs\fireworks2.csv';
+			loop := FALSE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;			
+			bkgndState := 6;
+			
+		6: // Flowers - flower4
+			gifToLoad := 'C:\Gifs\flower4.csv';
+			loop := FALSE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;		
+			bkgndState := 7;
+			
+		7: // Halloween - pumpkin
+			gifToLoad := 'C:\Gifs\pumpkin.csv';
+			loop := TRUE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;		
+			bkgndState := 8;
+			
+		8: // Christmas - xmas2
+			gifToLoad := 'C:\Gifs\xmas2.csv';
+			loop := TRUE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;			
+			bkgndState := 9;
+			
+		9: // Beach - beach2
+			gifToLoad := 'C:\Gifs\beach2.csv';
+			loop := TRUE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;			
+			bkgndState := 10;
+			
+		10: // Tunnel 1 - tunnel3
+			gifToLoad := 'C:\Gifs\tunnel3.csv';
+			loop := FALSE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;		
+			bkgndState := 11;
+		
+		11: // Tunnel 2 - tunnel4
+			gifToLoad := 'C:\Gifs\tunnel4.csv';
+			loop := FALSE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;		
+			bkgndState := 12;
+			
+		12: // Tunnel 3 - tunnel5
+			gifToLoad := 'C:\Gifs\tunnel5.csv';
+			loop := FALSE;
+			bHollywood := FALSE;
+			reloadGif := TRUE;		
+			bkgndState := 0;
+			
+	END_CASE
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aButtonTriggers" Id="{85aadf48-9f2f-4da9-832f-f1284f60f70e}">
+      <Implementation>
+        <ST><![CDATA[
+// Rising edge: raw must stay TRUE for the full debounce time
+// before bButton goes TRUE (TON filters the press chatter).
+// Falling edge: bButton holds TRUE until raw has been FALSE for
+// the full debounce time (TOF filters the release chatter).
+//A Button
+tpBackground(IN := controls.aButton, PT := tDebounceTime);
+
+//B Button
+tpTxtColor(IN := controls.bButton, PT := tDebounceTime);
+
+//X Button
+tpLTxtColor(IN := controls.xButton, PT := tDebounceTime);
+
+//R Button
+tpRunLights(IN := controls.rButton, PT := tDebounceTime);
+
+
+//R-Trig calls for marquee controls
+rTrigTxtColor(CLK := tpTxtColor.Q);
+IF rTrigTxtColor.Q THEN
+	trigCatchTxtColor := TRUE;
+END_IF
+rTrigBackground(CLK := tpBackground.Q);
+IF rTrigBackground.Q THEN
+	trigCatchBackground := TRUE;
+END_IF
+rTrigLTxtColor(CLK := tpLTxtColor.Q);
+IF rTrigLTxtColor.Q THEN
+	trigCatchLTxtColor := TRUE;
+END_IF
+rTrigRunLights(CLK := tpRunLights.Q);
+IF rTrigRunLights.Q THEN
+	trigCatchRunLights := TRUE;
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aCombineMatrices" Id="{f7c576f8-f00a-4e0d-98f2-c0d2b50d48b6}">
+      <Implementation>
+        <ST><![CDATA[FOR i := 0 TO 31 BY 1 DO
+	FOR j := 0 TO 63 BY 1 DO
+		IF m2048.mMatrix[i][j] = 0 THEN
+			m2048.mMatrix[i][j] := m2048.gMatrix[frameCount][i][j];
+		END_IF
+	END_FOR
+END_FOR]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aEraseBoard" Id="{9026efe4-c444-47c3-8b95-f02c36c17fb6}">
+      <Implementation>
+        <ST><![CDATA[FOR m := 0 TO 31 BY 1 DO
+	FOR n := 0 TO 63 BY 1 DO
+		m2048.mMatrix[m][n] := 0;
+	END_FOR
+END_FOR]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aHollywoodBeckhoff" Id="{1c1afa82-076e-4d91-9586-1e862e0cab14}">
+      <Implementation>
+        <ST><![CDATA[//Draw Beckhoff on the screen
+//B
+WriteLetter(
+	letter := txtBeckhoff.B,
+	row := 13,
+	col := 5);
+//E	
+WriteLetter(
+	letter := txtBeckhoff.E,
+	row := 11,
+	col := 12);
+//C
+WriteLetter(
+	letter := txtBeckhoff.C,
+	row := 13,
+	col := 19);
+//K	
+WriteLetter(
+	letter := txtBeckhoff.K,
+	row := 11,
+	col := 26);
+//H
+WriteLetter(
+	letter := txtBeckhoff.H,
+	row := 13,
+	col := 33);
+//O
+WriteLetter(
+	letter := txtBeckhoff.O,
+	row := 11,
+	col := 40);
+//F
+WriteLetter(
+	letter := txtBeckhoff.F,
+	row := 13,
+	col := 47);
+//F
+WriteLetter(
+	letter := txtBeckhoff.F,
+	row := 11,
+	col := 54);	]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aRunningLights" Id="{c7028789-4d2e-4f94-aa7e-0ded68ad2cbe}">
+      <Implementation>
+        <ST><![CDATA[
+
+FOR nL:= 0 TO 25 BY 1 DO
+	IF runningLights[nL].col = 0 THEN 
+		IF runningLights[nL].row < 0 THEN
+			runningLights[nL].row := runningLights[nL].row + 1;
+		ELSIF runningLights[nL].row >= 0 AND runningLights[nL].row <= 31 THEN
+			m2048.mMatrix[runningLights[nL].row][runningLights[nL].col] := runningLights[nL].color;
+			runningLights[nL].row := runningLights[nL].row + 1;
+		END_IF
+		IF runningLights[nL].row = 32 THEN
+			runningLights[nL].col := 1;
+			runningLights[nL].row := 31;
+		END_IF
+	ELSIF runningLights[nL].col > 0 AND runningLights[nL].row = 31 THEN
+		m2048.mMatrix[runningLights[nL].row][runningLights[nL].col] := runningLights[nL].color;
+		runningLights[nL].col := runningLights[nL].col + 1;
+		IF runningLights[nL].col = 64 THEN
+			runningLights[nL].row := 30;
+			runningLights[nL].col := 63;
+		END_IF
+	ELSIF runningLights[nL].col = 63 AND runningLights[nL].row < 31 THEN
+		m2048.mMatrix[runningLights[nL].row][runningLights[nL].col] := runningLights[nL].color;
+		runningLights[nL].row := runningLights[nL].row - 1;
+		IF runningLights[nL].row = -1 THEN
+			runningLights[nL].col := 62;
+			runningLights[nL].row := 0;
+		END_IF
+	ELSIF runningLights[nL].col < 63 AND runningLights[nL].row = 0 THEN
+		m2048.mMatrix[runningLights[nL].row][runningLights[nL].col] := runningLights[nL].color;
+		runningLights[nL].col := runningLights[nL].col - 1;
+		IF runningLights[nL].col = -1 THEN
+			runningLights[nL].row := 1;
+			runningLights[nL].col := 0;
+		END_IF
+	END_IF
+END_FOR]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aWriteBeckhoff" Id="{d76129bb-5697-4e12-bbd0-8232092565bd}">
+      <Implementation>
+        <ST><![CDATA[//Draw Beckhoff on the screen
+//B
+WriteLetter(
+	letter := txtBeckhoff.B,
+	row := 11,
+	col := 5);
+//E	
+WriteLetter(
+	letter := txtBeckhoff.E,
+	row := 11,
+	col := 12);
+//C
+WriteLetter(
+	letter := txtBeckhoff.C,
+	row := 11,
+	col := 19);
+//K	
+WriteLetter(
+	letter := txtBeckhoff.K,
+	row := 11,
+	col := 26);
+//H
+WriteLetter(
+	letter := txtBeckhoff.H,
+	row := 11,
+	col := 33);
+//O
+WriteLetter(
+	letter := txtBeckhoff.O,
+	row := 11,
+	col := 40);
+//F
+WriteLetter(
+	letter := txtBeckhoff.F,
+	row := 11,
+	col := 47);
+//F
+WriteLetter(
+	letter := txtBeckhoff.F,
+	row := 11,
+	col := 54);	]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aWriteLA" Id="{dccd4bea-1e17-4d35-b64d-d4bd7d991932}">
+      <Implementation>
+        <ST><![CDATA[col1 := 12;
+col2 := 10;
+tRow := 30;
+lRow := 5;
+getTimeDate(START := FALSE);
+//Write WELCOME TO
+//W
+writeSmallLtrs(
+	letter := capLtr.Wcap,
+	row := tRow,
+	col := col1);
+//E
+writeSmallLtrs(
+	letter := capLtr.Ecap,
+	row := tRow,
+	col := col1 + 4);
+//L
+writeSmallLtrs(
+	letter := capLtr.Lcap,
+	row := tRow,
+	col := col1 + 8);
+//C
+writeSmallLtrs(
+	letter := capLtr.Ccap,
+	row := tRow,
+	col := col1 + 12);
+//O
+writeSmallLtrs(
+	letter := capLtr.Ocap,
+	row := tRow,
+	col := col1 + 16);
+//M
+writeSmallLtrs(
+	letter := capLtr.Mcap,
+	row := tRow,
+	col := col1 + 20);
+//E
+writeSmallLtrs(
+	letter := capLtr.Ecap,
+	row := tRow,
+	col := col1 + 24);
+//SPACE - T
+writeSmallLtrs(
+	letter := capLtr.Tcap,
+	row := tRow,
+	col := col1 + 32);
+//O
+writeSmallLtrs(
+	letter := capLtr.Ocap,
+	row := tRow,
+	col := col1 + 36);
+
+//Write LOS ANGELES, CA
+//L
+writeSmallLtrs(
+	letter := capLtr.Lcap,
+	row := lRow,
+	col := col2);
+//O
+writeSmallLtrs(
+	letter := capLtr.Ocap,
+	row := lRow,
+	col := col2 + 4);
+//S
+writeSmallLtrs(
+	letter := capLtr.Scap,
+	row := lRow,
+	col := col2 + 8);
+//SPACE - A
+writeSmallLtrs(
+	letter := capLtr.Acap,
+	row := lRow,
+	col := col2 + 16);
+//N
+writeSmallLtrs(
+	letter := capLtr.Ncap,
+	row := lRow,
+	col := col2 + 20);
+//G
+writeSmallLtrs(
+	letter := capLtr.Gcap,
+	row := lRow,
+	col := col2 + 24);
+//E
+writeSmallLtrs(
+	letter := capLtr.Ecap,
+	row := lRow,
+	col := col2 + 28);
+//L
+writeSmallLtrs(
+	letter := capLtr.Lcap,
+	row := lRow,
+	col := col2 + 32);
+//E
+writeSmallLtrs(
+	letter := capLtr.Ecap,
+	row := lRow,
+	col := col2 + 36);
+//S
+writeSmallLtrs(
+	letter := capLtr.Scap,
+	row := lRow,
+	col := col2 + 40);	
+
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aWriteTimeDate" Id="{ffca0bb0-9aa1-42bc-aa37-2f563718d62a}">
+      <Implementation>
+        <ST><![CDATA[col1 := 16;
+tRow := 30;
+lRow := 5;
+getTimeDate(START := TRUE, TIMESTR => currTime);
+//HOUR
+
+CASE currTime.wHour OF
+	0,12:
+		writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num2, row := tRow, col := col1 + 4);
+	1,13:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1 + 4);
+	2,14:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num2, row := tRow, col := col1 + 4);
+	3,15:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num3, row := tRow, col := col1 + 4);
+	4,16:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num4, row := tRow, col := col1 + 4);
+	5,17:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num5, row := tRow, col := col1 + 4);
+	6,18:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num6, row := tRow, col := col1 + 4);
+	7,19:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num7, row := tRow, col := col1 + 4);
+	8,20:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num8, row := tRow, col := col1 + 4);
+	9,21:                                            
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num9, row := tRow, col := col1 + 4);
+	10,22:                                           
+		writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1 + 4);
+	11,23:                                           
+		writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1);
+		writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1 + 4);
+
+END_CASE
+//Colon
+writeSmallLtrs(letter := capLtr.colon, row := 29, col := col1 + 8);
+//Minute
+CASE currTime.wMinute OF
+	0..9: writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1 + 12);
+	10..19: writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1 + 12);
+	20..29: writeSmallLtrs(letter := capLtr.num2, row := tRow, col := col1 + 12);
+	30..39: writeSmallLtrs(letter := capLtr.num3, row := tRow, col := col1 + 12);
+	40..49: writeSmallLtrs(letter := capLtr.num4, row := tRow, col := col1 + 12);
+	50..59: writeSmallLtrs(letter := capLtr.num5, row := tRow, col := col1 + 12);
+END_CASE
+
+minute := currTime.wMinute MOD 10;
+CASE minute OF
+	0: writeSmallLtrs(letter := capLtr.num0, row := tRow, col := col1 + 16);
+	1: writeSmallLtrs(letter := capLtr.num1, row := tRow, col := col1 + 16);
+	2: writeSmallLtrs(letter := capLtr.num2, row := tRow, col := col1 + 16);
+	3: writeSmallLtrs(letter := capLtr.num3, row := tRow, col := col1 + 16);
+	4: writeSmallLtrs(letter := capLtr.num4, row := tRow, col := col1 + 16);
+	5: writeSmallLtrs(letter := capLtr.num5, row := tRow, col := col1 + 16);
+	6: writeSmallLtrs(letter := capLtr.num6, row := tRow, col := col1 + 16);
+	7: writeSmallLtrs(letter := capLtr.num7, row := tRow, col := col1 + 16);
+	8: writeSmallLtrs(letter := capLtr.num8, row := tRow, col := col1 + 16);
+	9: writeSmallLtrs(letter := capLtr.num9, row := tRow, col := col1 + 16);
+END_CASE
+
+//AM - PM
+IF currTime.wHour = 0 OR currTime.wHour >= 12 THEN
+	writeSmallLtrs(letter := capLtr.Pcap, row := tRow, col := col1 + 24);
+	writeSmallLtrs(letter := capLtr.Mcap, row := tRow, col := col1 + 28);
+ELSE                                             
+	writeSmallLtrs(letter := capLtr.Acap, row := tRow, col := col1 + 24);
+	writeSmallLtrs(letter := capLtr.Mcap, row := tRow, col := col1 + 28);
+END_IF
+
+//DATE
+//DAY
+CASE currTime.wDay OF
+	1..9: writeSmallLtrs(letter := capLtr.num0, row := lRow, col := 2);
+	10..19: writeSmallLtrs(letter := capLtr.num1, row := lRow, col := 2);
+	20..29: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := 2);
+	30,31: writeSmallLtrs(letter := capLtr.num3, row := lRow, col := 2);
+END_CASE
+
+day := currTime.wDay MOD 10;
+CASE day OF
+	0: writeSmallLtrs(letter := capLtr.num0, row := lRow, col := 6);
+	1: writeSmallLtrs(letter := capLtr.num1, row := lRow, col := 6);
+	2: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := 6);
+	3: writeSmallLtrs(letter := capLtr.num3, row := lRow, col := 6);
+	4: writeSmallLtrs(letter := capLtr.num4, row := lRow, col := 6);
+	5: writeSmallLtrs(letter := capLtr.num5, row := lRow, col := 6);
+	6: writeSmallLtrs(letter := capLtr.num6, row := lRow, col := 6);
+	7: writeSmallLtrs(letter := capLtr.num7, row := lRow, col := 6);
+	8: writeSmallLtrs(letter := capLtr.num8, row := lRow, col := 6);
+	9: writeSmallLtrs(letter := capLtr.num9, row := lRow, col := 6);
+END_CASE
+
+col1 := 12;
+//Month
+CASE currTime.wMonth OF
+	1: //January
+		col1 := 14;
+		writeSmallLtrs(letter := capLtr.Jcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1 + 4);
+		writeSmallLtrs(letter := capLtr.Ncap, row := lRow, col := col1 + 8);
+		writeSmallLtrs(letter := capLtr.Ucap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1 + 24);
+		
+	2: //February
+		col1 := 12;
+		writeSmallLtrs(letter := capLtr.Fcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Bcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Ucap, row := lRow, col := col1 + 16);
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1 + 20);
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 24);
+		writeSmallLtrs(letter := capLtr.Ycap, row := lRow, col := col1 + 28);
+		
+	3: //March
+		col1 := 18;
+		writeSmallLtrs(letter := capLtr.Mcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ccap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Hcap, row := lRow, col := col1 + 16);
+
+	4: //April
+		col1 := 18;
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Pcap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Icap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Lcap, row := lRow, col := col1 + 16);
+		
+	5: //May
+		col1 := 21;
+		writeSmallLtrs(letter := capLtr.Mcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1 + 4);
+		writeSmallLtrs(letter := capLtr.Ycap, row := lRow, col := col1 + 8);
+		
+	6: //June
+		col1 := 20;
+		writeSmallLtrs(letter := capLtr.Jcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ucap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Ncap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 12);
+		
+	7: //July
+		col1 := 20;
+		writeSmallLtrs(letter := capLtr.Jcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ucap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Lcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ycap, row := lRow, col := col1 + 12);
+		
+	8: //August
+		col1 := 16;
+		writeSmallLtrs(letter := capLtr.Acap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ucap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Gcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ucap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Scap, row := lRow, col := col1 + 16);
+		writeSmallLtrs(letter := capLtr.Tcap, row := lRow, col := col1 + 20);
+	
+	9: //September
+		col1 := 10; 
+		writeSmallLtrs(letter := capLtr.Scap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Pcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Tcap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 16);
+		writeSmallLtrs(letter := capLtr.Mcap, row := lRow, col := col1 + 20);
+		writeSmallLtrs(letter := capLtr.Bcap, row := lRow, col := col1 + 24);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 28);
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 32);
+		
+	10: //October
+		col1 := 14;
+		writeSmallLtrs(letter := capLtr.Ocap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ccap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Tcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ocap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Bcap, row := lRow, col := col1 + 16);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 20);
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 24);
+		
+	11: //November
+		col1 := 12;
+		writeSmallLtrs(letter := capLtr.Ncap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ocap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Vcap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Mcap, row := lRow, col := col1 + 16);
+		writeSmallLtrs(letter := capLtr.Bcap, row := lRow, col := col1 + 20);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 24);
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 28);
+		
+	12: //December
+		col1 := 12;
+		writeSmallLtrs(letter := capLtr.Dcap, row := lRow, col := col1);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 4); 
+		writeSmallLtrs(letter := capLtr.Ccap, row := lRow, col := col1 + 8); 
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 12);
+		writeSmallLtrs(letter := capLtr.Mcap, row := lRow, col := col1 + 16);
+		writeSmallLtrs(letter := capLtr.Bcap, row := lRow, col := col1 + 20);
+		writeSmallLtrs(letter := capLtr.Ecap, row := lRow, col := col1 + 24);
+		writeSmallLtrs(letter := capLtr.Rcap, row := lRow, col := col1 + 28);
+
+END_CASE
+
+col1 := 48;
+
+//Year
+writeSmallLtrs(letter := capLtr.num2, row := lRow, col := col1);
+writeSmallLtrs(letter := capLtr.num0, row := lRow, col := col1 + 4);
+
+year := currTime.wYear - 2000;
+CASE year OF
+	25..29: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := col1 + 8);
+	30..39: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := col1 + 8);
+	40..49: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := col1 + 8);
+	50..59: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := col1 + 8);
+			
+END_CASE
+year := currTime.wYear MOD 10;
+
+CASE year OF
+	0: writeSmallLtrs(letter := capLtr.num0, row := lRow, col := col1 + 12);
+	1: writeSmallLtrs(letter := capLtr.num1, row := lRow, col := col1 + 12);
+	2: writeSmallLtrs(letter := capLtr.num2, row := lRow, col := col1 + 12);
+	3: writeSmallLtrs(letter := capLtr.num3, row := lRow, col := col1 + 12);
+	4: writeSmallLtrs(letter := capLtr.num4, row := lRow, col := col1 + 12);
+	5: writeSmallLtrs(letter := capLtr.num5, row := lRow, col := col1 + 12);
+	6: writeSmallLtrs(letter := capLtr.num6, row := lRow, col := col1 + 12);
+	7: writeSmallLtrs(letter := capLtr.num7, row := lRow, col := col1 + 12);
+	8: writeSmallLtrs(letter := capLtr.num8, row := lRow, col := col1 + 12);
+	9: writeSmallLtrs(letter := capLtr.num9, row := lRow, col := col1 + 12);
+END_CASE
+]]></ST>
+      </Implementation>
+    </Action>
+    <Method Name="drawCapLetters" Id="{0f22964d-321f-41f6-aa83-0e75e1c0b3c1}">
+      <Declaration><![CDATA[METHOD drawCapLetters
+VAR_INPUT
+	color : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// A
+capLtr.Acap[0][0] := 0;
+capLtr.Acap[1][0] := color;
+capLtr.Acap[2][0] := color;
+capLtr.Acap[3][0] := color;
+capLtr.Acap[4][0] := color;
+capLtr.Acap[0][1] := color;
+capLtr.Acap[1][1] := 0;
+capLtr.Acap[2][1] := color;
+capLtr.Acap[3][1] := 0;
+capLtr.Acap[4][1] := 0;
+capLtr.Acap[0][2] := 0;
+capLtr.Acap[1][2] := color;
+capLtr.Acap[2][2] := color;
+capLtr.Acap[3][2] := color;
+capLtr.Acap[4][2] := color;
+//B              
+capLtr.Bcap[0][0] := color;
+capLtr.Bcap[1][0] := color;
+capLtr.Bcap[2][0] := color;
+capLtr.Bcap[3][0] := color;
+capLtr.Bcap[4][0] := color;
+capLtr.Bcap[0][1] := color;
+capLtr.Bcap[1][1] := 0;
+capLtr.Bcap[2][1] := color;
+capLtr.Bcap[3][1] := 0;
+capLtr.Bcap[4][1] := color;
+capLtr.Bcap[0][2] := 0;
+capLtr.Bcap[1][2] := color;
+capLtr.Bcap[2][2] := 0;
+capLtr.Bcap[3][2] := color;
+capLtr.Bcap[4][2] := 0;
+//C              
+capLtr.Ccap[0][0] := 0;
+capLtr.Ccap[1][0] := color;
+capLtr.Ccap[2][0] := color;
+capLtr.Ccap[3][0] := color;
+capLtr.Ccap[4][0] := 0;
+capLtr.Ccap[0][1] := color;
+capLtr.Ccap[1][1] := 0;
+capLtr.Ccap[2][1] := 0;
+capLtr.Ccap[3][1] := 0;
+capLtr.Ccap[4][1] := color;
+capLtr.Ccap[0][2] := 0;
+capLtr.Ccap[1][2] := color;
+capLtr.Ccap[2][2] := 0;
+capLtr.Ccap[3][2] := color;
+capLtr.Ccap[4][2] := 0;
+//D              
+capLtr.Dcap[0][0] := color;
+capLtr.Dcap[1][0] := color;
+capLtr.Dcap[2][0] := color;
+capLtr.Dcap[3][0] := color;
+capLtr.Dcap[4][0] := color;
+capLtr.Dcap[0][1] := color;
+capLtr.Dcap[1][1] := 0;
+capLtr.Dcap[2][1] := 0;
+capLtr.Dcap[3][1] := 0;
+capLtr.Dcap[4][1] := color;
+capLtr.Dcap[0][2] := 0;
+capLtr.Dcap[1][2] := color;
+capLtr.Dcap[2][2] := color;
+capLtr.Dcap[3][2] := color;
+capLtr.Dcap[4][2] := 0;
+//E              
+capLtr.Ecap[0][0] := color;
+capLtr.Ecap[1][0] := color;
+capLtr.Ecap[2][0] := color;
+capLtr.Ecap[3][0] := color;
+capLtr.Ecap[4][0] := color;
+capLtr.Ecap[0][1] := color;
+capLtr.Ecap[1][1] := 0;
+capLtr.Ecap[2][1] := color;
+capLtr.Ecap[3][1] := 0;
+capLtr.Ecap[4][1] := color;
+capLtr.Ecap[0][2] := color;
+capLtr.Ecap[1][2] := 0;
+capLtr.Ecap[2][2] := 0;
+capLtr.Ecap[3][2] := 0;
+capLtr.Ecap[4][2] := color;
+//F              
+capLtr.Fcap[0][0] := color;
+capLtr.Fcap[1][0] := color;
+capLtr.Fcap[2][0] := color;
+capLtr.Fcap[3][0] := color;
+capLtr.Fcap[4][0] := color;
+capLtr.Fcap[0][1] := color;
+capLtr.Fcap[1][1] := 0;
+capLtr.Fcap[2][1] := color;
+capLtr.Fcap[3][1] := 0;
+capLtr.Fcap[4][1] := 0;
+capLtr.Fcap[0][2] := color;
+capLtr.Fcap[1][2] := 0;
+capLtr.Fcap[2][2] := 0;
+capLtr.Fcap[3][2] := 0;
+capLtr.Fcap[4][2] := 0;
+//G              
+capLtr.Gcap[0][0] := 0;
+capLtr.Gcap[1][0] := color;
+capLtr.Gcap[2][0] := color;
+capLtr.Gcap[3][0] := color;
+capLtr.Gcap[4][0] := 0;
+capLtr.Gcap[0][1] := color;
+capLtr.Gcap[1][1] := 0;
+capLtr.Gcap[2][1] := color;
+capLtr.Gcap[3][1] := 0;
+capLtr.Gcap[4][1] := color;
+capLtr.Gcap[0][2] := color;
+capLtr.Gcap[1][2] := 0;
+capLtr.Gcap[2][2] := color;
+capLtr.Gcap[3][2] := color;
+capLtr.Gcap[4][2] := color;
+//H              
+capLtr.Hcap[0][0] := color;
+capLtr.Hcap[1][0] := color;
+capLtr.Hcap[2][0] := color;
+capLtr.Hcap[3][0] := color;
+capLtr.Hcap[4][0] := color;
+capLtr.Hcap[0][1] := 0;
+capLtr.Hcap[1][1] := 0;
+capLtr.Hcap[2][1] := color;
+capLtr.Hcap[3][1] := 0;
+capLtr.Hcap[4][1] := 0;
+capLtr.Hcap[0][2] := color;
+capLtr.Hcap[1][2] := color;
+capLtr.Hcap[2][2] := color;
+capLtr.Hcap[3][2] := color;
+capLtr.Hcap[4][2] := color;
+//I              
+capLtr.Icap[0][0] := color;
+capLtr.Icap[1][0] := 0;
+capLtr.Icap[2][0] := 0;
+capLtr.Icap[3][0] := 0;
+capLtr.Icap[4][0] := color;
+capLtr.Icap[0][1] := color;
+capLtr.Icap[1][1] := color;
+capLtr.Icap[2][1] := color;
+capLtr.Icap[3][1] := color;
+capLtr.Icap[4][1] := color;
+capLtr.Icap[0][2] := color;
+capLtr.Icap[1][2] := 0;
+capLtr.Icap[2][2] := 0;
+capLtr.Icap[3][2] := 0;
+capLtr.Icap[4][2] := color;
+//J              
+capLtr.Jcap[0][0] := 0;
+capLtr.Jcap[1][0] := 0;
+capLtr.Jcap[2][0] := 0;
+capLtr.Jcap[3][0] := color;
+capLtr.Jcap[4][0] := 0;
+capLtr.Jcap[0][1] := 0;
+capLtr.Jcap[1][1] := 0;
+capLtr.Jcap[2][1] := 0;
+capLtr.Jcap[3][1] := 0;
+capLtr.Jcap[4][1] := color;
+capLtr.Jcap[0][2] := color;
+capLtr.Jcap[1][2] := color;
+capLtr.Jcap[2][2] := color;
+capLtr.Jcap[3][2] := color;
+capLtr.Jcap[4][2] := 0;
+//K              
+capLtr.Kcap[0][0] := color;
+capLtr.Kcap[1][0] := color;
+capLtr.Kcap[2][0] := color;
+capLtr.Kcap[3][0] := color;
+capLtr.Kcap[4][0] := color;
+capLtr.Kcap[0][1] := 0;
+capLtr.Kcap[1][1] := 0;
+capLtr.Kcap[2][1] := color;
+capLtr.Kcap[3][1] := 0;
+capLtr.Kcap[4][1] := 0;
+capLtr.Kcap[0][2] := color;
+capLtr.Kcap[1][2] := color;
+capLtr.Kcap[2][2] := 0;
+capLtr.Kcap[3][2] := color;
+capLtr.Kcap[4][2] := color;
+//L              
+capLtr.Lcap[0][0] := color;
+capLtr.Lcap[1][0] := color;
+capLtr.Lcap[2][0] := color;
+capLtr.Lcap[3][0] := color;
+capLtr.Lcap[4][0] := color;
+capLtr.Lcap[0][1] := 0;
+capLtr.Lcap[1][1] := 0;
+capLtr.Lcap[2][1] := 0;
+capLtr.Lcap[3][1] := 0;
+capLtr.Lcap[4][1] := color;
+capLtr.Lcap[0][2] := 0;
+capLtr.Lcap[1][2] := 0;
+capLtr.Lcap[2][2] := 0;
+capLtr.Lcap[3][2] := 0;
+capLtr.Lcap[4][2] := color;
+//M              
+capLtr.Mcap[0][0] := color;
+capLtr.Mcap[1][0] := color;
+capLtr.Mcap[2][0] := color;
+capLtr.Mcap[3][0] := color;
+capLtr.Mcap[4][0] := color;
+capLtr.Mcap[0][1] := 0;
+capLtr.Mcap[1][1] := color;
+capLtr.Mcap[2][1] := 0;
+capLtr.Mcap[3][1] := 0;
+capLtr.Mcap[4][1] := 0;
+capLtr.Mcap[0][2] := color;
+capLtr.Mcap[1][2] := color;
+capLtr.Mcap[2][2] := color;
+capLtr.Mcap[3][2] := color;
+capLtr.Mcap[4][2] := color;
+//N              
+capLtr.Ncap[0][0] := color;
+capLtr.Ncap[1][0] := color;
+capLtr.Ncap[2][0] := color;
+capLtr.Ncap[3][0] := color;
+capLtr.Ncap[4][0] := color;
+capLtr.Ncap[0][1] := color;
+capLtr.Ncap[1][1] := 0;
+capLtr.Ncap[2][1] := 0;
+capLtr.Ncap[3][1] := 0;
+capLtr.Ncap[4][1] := 0;
+capLtr.Ncap[0][2] := 0;
+capLtr.Ncap[1][2] := color;
+capLtr.Ncap[2][2] := color;
+capLtr.Ncap[3][2] := color;
+capLtr.Ncap[4][2] := color;
+//O              
+capLtr.Ocap[0][0] := 0;
+capLtr.Ocap[1][0] := color;
+capLtr.Ocap[2][0] := color;
+capLtr.Ocap[3][0] := color;
+capLtr.Ocap[4][0] := 0;
+capLtr.Ocap[0][1] := color;
+capLtr.Ocap[1][1] := 0;
+capLtr.Ocap[2][1] := 0;
+capLtr.Ocap[3][1] := 0;
+capLtr.Ocap[4][1] := color;
+capLtr.Ocap[0][2] := 0;
+capLtr.Ocap[1][2] := color;
+capLtr.Ocap[2][2] := color;
+capLtr.Ocap[3][2] := color;
+capLtr.Ocap[4][2] := 0;
+//P              
+capLtr.Pcap[0][0] := color;
+capLtr.Pcap[1][0] := color;
+capLtr.Pcap[2][0] := color;
+capLtr.Pcap[3][0] := color;
+capLtr.Pcap[4][0] := color;
+capLtr.Pcap[0][1] := color;
+capLtr.Pcap[1][1] := 0;
+capLtr.Pcap[2][1] := color;
+capLtr.Pcap[3][1] := 0;
+capLtr.Pcap[4][1] := 0;
+capLtr.Pcap[0][2] := 0;
+capLtr.Pcap[1][2] := color;
+capLtr.Pcap[2][2] := 0;
+capLtr.Pcap[3][2] := 0;
+capLtr.Pcap[4][2] := 0;
+//Q              
+capLtr.Qcap[0][0] := 0;
+capLtr.Qcap[1][0] := color;
+capLtr.Qcap[2][0] := color;
+capLtr.Qcap[3][0] := 0;
+capLtr.Qcap[4][0] := 0;
+capLtr.Qcap[0][1] := color;
+capLtr.Qcap[1][1] := 0;
+capLtr.Qcap[2][1] := 0;
+capLtr.Qcap[3][1] := color;
+capLtr.Qcap[4][1] := 0;
+capLtr.Qcap[0][2] := 0;
+capLtr.Qcap[1][2] := color;
+capLtr.Qcap[2][2] := color;
+capLtr.Qcap[3][2] := 0;
+capLtr.Qcap[4][2] := color;
+//R              
+capLtr.Rcap[0][0] := color;
+capLtr.Rcap[1][0] := color;
+capLtr.Rcap[2][0] := color;
+capLtr.Rcap[3][0] := color;
+capLtr.Rcap[4][0] := color;
+capLtr.Rcap[0][1] := color;
+capLtr.Rcap[1][1] := 0;
+capLtr.Rcap[2][1] := color;
+capLtr.Rcap[3][1] := 0;
+capLtr.Rcap[4][1] := 0;
+capLtr.Rcap[0][2] := 0;
+capLtr.Rcap[1][2] := color;
+capLtr.Rcap[2][2] := 0;
+capLtr.Rcap[3][2] := color;
+capLtr.Rcap[4][2] := color;
+//S              
+capLtr.Scap[0][0] := color;
+capLtr.Scap[1][0] := color;
+capLtr.Scap[2][0] := color;
+capLtr.Scap[3][0] := 0;
+capLtr.Scap[4][0] := color;
+capLtr.Scap[0][1] := color;
+capLtr.Scap[1][1] := 0;
+capLtr.Scap[2][1] := color;
+capLtr.Scap[3][1] := 0;
+capLtr.Scap[4][1] := color;
+capLtr.Scap[0][2] := color;
+capLtr.Scap[1][2] := 0;
+capLtr.Scap[2][2] := color;
+capLtr.Scap[3][2] := color;
+capLtr.Scap[4][2] := color;
+//T              
+capLtr.Tcap[0][0] := color;
+capLtr.Tcap[1][0] := 0;
+capLtr.Tcap[2][0] := 0;
+capLtr.Tcap[3][0] := 0;
+capLtr.Tcap[4][0] := 0;
+capLtr.Tcap[0][1] := color;
+capLtr.Tcap[1][1] := color;
+capLtr.Tcap[2][1] := color;
+capLtr.Tcap[3][1] := color;
+capLtr.Tcap[4][1] := color;
+capLtr.Tcap[0][2] := color;
+capLtr.Tcap[1][2] := 0;
+capLtr.Tcap[2][2] := 0;
+capLtr.Tcap[3][2] := 0;
+capLtr.Tcap[4][2] := 0;
+//U              
+capLtr.Ucap[0][0] := color;
+capLtr.Ucap[1][0] := color;
+capLtr.Ucap[2][0] := color;
+capLtr.Ucap[3][0] := color;
+capLtr.Ucap[4][0] := color;
+capLtr.Ucap[0][1] := 0;
+capLtr.Ucap[1][1] := 0;
+capLtr.Ucap[2][1] := 0;
+capLtr.Ucap[3][1] := 0;
+capLtr.Ucap[4][1] := color;
+capLtr.Ucap[0][2] := color;
+capLtr.Ucap[1][2] := color;
+capLtr.Ucap[2][2] := color;
+capLtr.Ucap[3][2] := color;
+capLtr.Ucap[4][2] := color;
+//V              
+capLtr.Vcap[0][0] := color;
+capLtr.Vcap[1][0] := color;
+capLtr.Vcap[2][0] := color;
+capLtr.Vcap[3][0] := color;
+capLtr.Vcap[4][0] := 0;
+capLtr.Vcap[0][1] := 0;
+capLtr.Vcap[1][1] := 0;
+capLtr.Vcap[2][1] := 0;
+capLtr.Vcap[3][1] := 0;
+capLtr.Vcap[4][1] := color;
+capLtr.Vcap[0][2] := color;
+capLtr.Vcap[1][2] := color;
+capLtr.Vcap[2][2] := color;
+capLtr.Vcap[3][2] := color;
+capLtr.Vcap[4][2] := 0;
+//W              
+capLtr.Wcap[0][0] := color;
+capLtr.Wcap[1][0] := color;
+capLtr.Wcap[2][0] := color;
+capLtr.Wcap[3][0] := color;
+capLtr.Wcap[4][0] := color;
+capLtr.Wcap[0][1] := 0;
+capLtr.Wcap[1][1] := 0;
+capLtr.Wcap[2][1] := 0;
+capLtr.Wcap[3][1] := color;
+capLtr.Wcap[4][1] := 0;
+capLtr.Wcap[0][2] := color;
+capLtr.Wcap[1][2] := color;
+capLtr.Wcap[2][2] := color;
+capLtr.Wcap[3][2] := color;
+capLtr.Wcap[4][2] := color;
+//X              
+capLtr.Xcap[0][0] := color;
+capLtr.Xcap[1][0] := color;
+capLtr.Xcap[2][0] := 0;
+capLtr.Xcap[3][0] := color;
+capLtr.Xcap[4][0] := color;
+capLtr.Xcap[0][1] := 0;
+capLtr.Xcap[1][1] := 0;
+capLtr.Xcap[2][1] := color;
+capLtr.Xcap[3][1] := 0;
+capLtr.Xcap[4][1] := 0;
+capLtr.Xcap[0][2] := color;
+capLtr.Xcap[1][2] := color;
+capLtr.Xcap[2][2] := 0;
+capLtr.Xcap[3][2] := color;
+capLtr.Xcap[4][2] := color;
+//Y              
+capLtr.Ycap[0][0] := color;
+capLtr.Ycap[1][0] := color;
+capLtr.Ycap[2][0] := color;
+capLtr.Ycap[3][0] := 0;
+capLtr.Ycap[4][0] := 0;
+capLtr.Ycap[0][1] := 0;
+capLtr.Ycap[1][1] := 0;
+capLtr.Ycap[2][1] := color;
+capLtr.Ycap[3][1] := color;
+capLtr.Ycap[4][1] := color;
+capLtr.Ycap[0][2] := color;
+capLtr.Ycap[1][2] := color;
+capLtr.Ycap[2][2] := color;
+capLtr.Ycap[3][2] := 0;
+capLtr.Ycap[4][2] := 0;
+//Z              
+capLtr.Zcap[0][0] := color;
+capLtr.Zcap[1][0] := 0;
+capLtr.Zcap[2][0] := 0;
+capLtr.Zcap[3][0] := color;
+capLtr.Zcap[4][0] := color;
+capLtr.Zcap[0][1] := color;
+capLtr.Zcap[1][1] := 0;
+capLtr.Zcap[2][1] := color;
+capLtr.Zcap[3][1] := 0;
+capLtr.Zcap[4][1] := color;
+capLtr.Zcap[0][2] := color;
+capLtr.Zcap[1][2] := color;
+capLtr.Zcap[2][2] := 0;
+capLtr.Zcap[3][2] := 0;
+capLtr.Zcap[4][2] := color;
+//?
+capLtr.question[0][0] := color;
+capLtr.question[1][0] := 0;
+capLtr.question[2][0] := 0;
+capLtr.question[3][0] := 0;
+capLtr.question[4][0] := 0;
+capLtr.question[0][1] := color;
+capLtr.question[1][1] := 0;
+capLtr.question[2][1] := color;
+capLtr.question[3][1] := 0;
+capLtr.question[4][1] := color;
+capLtr.question[0][2] := 0;
+capLtr.question[1][2] := color;
+capLtr.question[2][2] := 0;
+capLtr.question[3][2] := 0;
+capLtr.question[4][2] := 0;
+//0
+capLtr.num0[0][0] := color;
+capLtr.num0[1][0] := color;
+capLtr.num0[2][0] := color;
+capLtr.num0[3][0] := color;
+capLtr.num0[4][0] := color;
+capLtr.num0[0][1] := color;
+capLtr.num0[1][1] := 0;
+capLtr.num0[2][1] := 0;
+capLtr.num0[3][1] := 0;
+capLtr.num0[4][1] := color;
+capLtr.num0[0][2] := color;
+capLtr.num0[1][2] := color;
+capLtr.num0[2][2] := color;
+capLtr.num0[3][2] := color;
+capLtr.num0[4][2] := color;
+//1
+capLtr.num1[0][0] := 0;
+capLtr.num1[1][0] := 0;
+capLtr.num1[2][0] := 0;
+capLtr.num1[3][0] := 0;
+capLtr.num1[4][0] := 0;
+capLtr.num1[0][1] := color;
+capLtr.num1[1][1] := color;
+capLtr.num1[2][1] := color;
+capLtr.num1[3][1] := color;
+capLtr.num1[4][1] := color;
+capLtr.num1[0][2] := 0;
+capLtr.num1[1][2] := 0;
+capLtr.num1[2][2] := 0;
+capLtr.num1[3][2] := 0;
+capLtr.num1[4][2] := 0;
+//2
+capLtr.num2[0][0] := color;
+capLtr.num2[1][0] := 0;
+capLtr.num2[2][0] := color;
+capLtr.num2[3][0] := color;
+capLtr.num2[4][0] := color;
+capLtr.num2[0][1] := color;
+capLtr.num2[1][1] := 0;
+capLtr.num2[2][1] := color;
+capLtr.num2[3][1] := 0;
+capLtr.num2[4][1] := color;
+capLtr.num2[0][2] := color;
+capLtr.num2[1][2] := color;
+capLtr.num2[2][2] := color;
+capLtr.num2[3][2] := 0;
+capLtr.num2[4][2] := color;
+//3
+capLtr.num3[0][0] := color;
+capLtr.num3[1][0] := 0;
+capLtr.num3[2][0] := color;
+capLtr.num3[3][0] := 0;
+capLtr.num3[4][0] := color;
+capLtr.num3[0][1] := color;
+capLtr.num3[1][1] := 0;
+capLtr.num3[2][1] := color;
+capLtr.num3[3][1] := 0;
+capLtr.num3[4][1] := color;
+capLtr.num3[0][2] := color;
+capLtr.num3[1][2] := color;
+capLtr.num3[2][2] := color;
+capLtr.num3[3][2] := color;
+capLtr.num3[4][2] := color;
+//4
+capLtr.num4[0][0] := color;
+capLtr.num4[1][0] := color;
+capLtr.num4[2][0] := color;
+capLtr.num4[3][0] := 0;
+capLtr.num4[4][0] := 0;
+capLtr.num4[0][1] := 0;
+capLtr.num4[1][1] := 0;
+capLtr.num4[2][1] := color;
+capLtr.num4[3][1] := 0;
+capLtr.num4[4][1] := 0;
+capLtr.num4[0][2] := color;
+capLtr.num4[1][2] := color;
+capLtr.num4[2][2] := color;
+capLtr.num4[3][2] := color;
+capLtr.num4[4][2] := color;
+//5
+capLtr.num5[0][0] := color;
+capLtr.num5[1][0] := color;
+capLtr.num5[2][0] := color;
+capLtr.num5[3][0] := 0;
+capLtr.num5[4][0] := color;
+capLtr.num5[0][1] := color;
+capLtr.num5[1][1] := 0;
+capLtr.num5[2][1] := color;
+capLtr.num5[3][1] := 0;
+capLtr.num5[4][1] := color;
+capLtr.num5[0][2] := color;
+capLtr.num5[1][2] := 0;
+capLtr.num5[2][2] := color;
+capLtr.num5[3][2] := color;
+capLtr.num5[4][2] := color;
+//6
+capLtr.num6[0][0] := color;
+capLtr.num6[1][0] := color;
+capLtr.num6[2][0] := color;
+capLtr.num6[3][0] := color;
+capLtr.num6[4][0] := color;
+capLtr.num6[0][1] := 0;
+capLtr.num6[1][1] := 0;
+capLtr.num6[2][1] := color;
+capLtr.num6[3][1] := 0;
+capLtr.num6[4][1] := color;
+capLtr.num6[0][2] := 0;
+capLtr.num6[1][2] := 0;
+capLtr.num6[2][2] := color;
+capLtr.num6[3][2] := color;
+capLtr.num6[4][2] := color;
+//7
+capLtr.num7[0][0] := color;
+capLtr.num7[1][0] := 0;
+capLtr.num7[2][0] := 0;
+capLtr.num7[3][0] := 0;
+capLtr.num7[4][0] := 0;
+capLtr.num7[0][1] := color;
+capLtr.num7[1][1] := 0;
+capLtr.num7[2][1] := 0;
+capLtr.num7[3][1] := 0;
+capLtr.num7[4][1] := 0;
+capLtr.num7[0][2] := color;
+capLtr.num7[1][2] := color;
+capLtr.num7[2][2] := color;
+capLtr.num7[3][2] := color;
+capLtr.num7[4][2] := color;
+//8
+capLtr.num8[0][0] := color;
+capLtr.num8[1][0] := color;
+capLtr.num8[2][0] := color;
+capLtr.num8[3][0] := color;
+capLtr.num8[4][0] := color;
+capLtr.num8[0][1] := color;
+capLtr.num8[1][1] := 0;
+capLtr.num8[2][1] := color;
+capLtr.num8[3][1] := 0;
+capLtr.num8[4][1] := color;
+capLtr.num8[0][2] := color;
+capLtr.num8[1][2] := color;
+capLtr.num8[2][2] := color;
+capLtr.num8[3][2] := color;
+capLtr.num8[4][2] := color;
+//9
+capLtr.num9[0][0] := color;
+capLtr.num9[1][0] := color;
+capLtr.num9[2][0] := color;
+capLtr.num9[3][0] := 0;
+capLtr.num9[4][0] := 0;
+capLtr.num9[0][1] := color;
+capLtr.num9[1][1] := 0;
+capLtr.num9[2][1] := color;
+capLtr.num9[3][1] := 0;
+capLtr.num9[4][1] := 0;
+capLtr.num9[0][2] := color;
+capLtr.num9[1][2] := color;
+capLtr.num9[2][2] := color;
+capLtr.num9[3][2] := color;
+capLtr.num9[4][2] := color;
+//:
+//8
+capLtr.colon[0][0] := 0;
+capLtr.colon[1][0] := 0;
+capLtr.colon[2][0] := 0;
+capLtr.colon[3][0] := 0;
+capLtr.colon[4][0] := 0;
+capLtr.colon[0][1] := 0;
+capLtr.colon[1][1] := color;
+capLtr.colon[2][1] := 0;
+capLtr.colon[3][1] := color;
+capLtr.colon[4][1] := 0;
+capLtr.colon[0][2] := 0;
+capLtr.colon[1][2] := 0;
+capLtr.colon[2][2] := 0;
+capLtr.colon[3][2] := 0;
+capLtr.colon[4][2] := 0;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="drawLetters" Id="{15719702-a596-455a-bb6a-603c9725384f}">
+      <Declaration><![CDATA[METHOD drawLetters
+VAR_INPUT
+	color : UDINT;
+END_VAR
+VAR
+	i : INT;
+	j : INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//B
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 4 BY 1 DO
+		txtBeckhoff.B[i][j] := color;
+	END_FOR
+END_FOR
+txtBeckhoff.B[2][2] := txtBeckhoff.B[3][2] := 0;
+txtBeckhoff.B[6][2] := txtBeckhoff.B[7][2] := 0;
+txtBeckhoff.B[4][4] := txtBeckhoff.B[5][4] := 0;
+txtBeckhoff.B[0][4] := txtBeckhoff.B[9][4] := 0;
+
+//E
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 1 BY 1 DO
+		txtBeckhoff.E[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 0 TO 1 BY 1 DO
+	FOR j := 2 TO 4 BY 1 DO
+		txtBeckhoff.E[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 4 TO 5 BY 1 DO
+	FOR j := 2 TO 3 BY 1 DO
+		txtBeckhoff.E[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 8 TO 9 BY 1 DO
+	FOR j := 2 TO 4 BY 1 DO
+		txtBeckhoff.E[i][j] := color;
+	END_FOR
+END_FOR
+
+//C
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 4 BY 1 DO
+		txtBeckhoff.C[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 3 TO 6 BY 1 DO
+	FOR j := 2 TO 4 BY 1 DO
+		txtBeckhoff.C[i][j] := 0;
+	END_FOR
+END_FOR
+txtBeckhoff.C[9][0] := txtBeckhoff.C[9][4] := 0;
+txtBeckhoff.C[0][0] := txtBeckhoff.C[0][4] := 0;
+txtBeckhoff.C[2][2] := txtBeckhoff.C[7][2] := 0;
+
+//K
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 4 BY 1 DO
+		txtBeckhoff.K[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 0 TO 2 BY 1 DO
+	txtBeckhoff.K[i][2] := 0;
+END_FOR
+FOR i := 7 TO 9 BY 1 DO
+	txtBeckhoff.K[i][2] := 0;
+END_FOR
+FOR i := 2 TO 7 BY 1 DO
+	txtBeckhoff.K[i][4] := 0;
+END_FOR
+txtBeckhoff.K[0][3] := txtBeckhoff.K[4][3] := 0;
+txtBeckhoff.K[5][3] := txtBeckhoff.K[9][3] := 0;
+
+//H
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 4 BY 1 DO
+		txtBeckhoff.H[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 0 TO 3 BY 1 DO
+	txtBeckhoff.H[i][2] := 0;
+END_FOR
+FOR i := 6 TO 9 BY 1 DO
+	txtBeckhoff.H[i][2] := 0;
+END_FOR
+
+//O
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 4 BY 1 DO
+		txtBeckhoff.O[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 2 TO 7 BY 1 DO
+	txtBeckhoff.O[i][2] := 0;
+END_FOR
+txtBeckhoff.O[9][0] := txtBeckhoff.O[9][4] := 0;
+txtBeckhoff.O[0][0] := txtBeckhoff.O[0][4] := 0;
+
+//F
+FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 1 BY 1 DO
+		txtBeckhoff.F[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 4 TO 5 BY 1 DO
+	FOR j := 2 TO 3 BY 1 DO
+		txtBeckhoff.F[i][j] := color;
+	END_FOR
+END_FOR
+FOR i := 8 TO 9 BY 1 DO
+	FOR j := 2 TO 4 BY 1 DO
+		txtBeckhoff.F[i][j] := color;
+	END_FOR
+END_FOR
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="drawMIDLetters" Id="{2f1be9a4-5ea7-4934-b587-5c26348cc205}">
+      <Declaration><![CDATA[METHOD drawMIDLetters
+VAR_INPUT
+	color : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// A
+whiteLtr.Acap[0][0] := 0;
+whiteLtr.Acap[1][0] := color;
+whiteLtr.Acap[2][0] := color;
+whiteLtr.Acap[3][0] := color;
+whiteLtr.Acap[4][0] := color;
+whiteLtr.Acap[0][1] := color;
+whiteLtr.Acap[1][1] := 0;
+whiteLtr.Acap[2][1] := color;
+whiteLtr.Acap[3][1] := 0;
+whiteLtr.Acap[4][1] := 0;
+whiteLtr.Acap[0][2] := 0;
+whiteLtr.Acap[1][2] := color;
+whiteLtr.Acap[2][2] := color;
+whiteLtr.Acap[3][2] := color;
+whiteLtr.Acap[4][2] := color;
+//B              
+whiteLtr.Bcap[0][0] := color;
+whiteLtr.Bcap[1][0] := color;
+whiteLtr.Bcap[2][0] := color;
+whiteLtr.Bcap[3][0] := color;
+whiteLtr.Bcap[4][0] := color;
+whiteLtr.Bcap[0][1] := color;
+whiteLtr.Bcap[1][1] := 0;
+whiteLtr.Bcap[2][1] := color;
+whiteLtr.Bcap[3][1] := 0;
+whiteLtr.Bcap[4][1] := color;
+whiteLtr.Bcap[0][2] := 0;
+whiteLtr.Bcap[1][2] := color;
+whiteLtr.Bcap[2][2] := 0;
+whiteLtr.Bcap[3][2] := color;
+whiteLtr.Bcap[4][2] := 0;
+//C              
+whiteLtr.Ccap[0][0] := 0;
+whiteLtr.Ccap[1][0] := color;
+whiteLtr.Ccap[2][0] := color;
+whiteLtr.Ccap[3][0] := color;
+whiteLtr.Ccap[4][0] := 0;
+whiteLtr.Ccap[0][1] := color;
+whiteLtr.Ccap[1][1] := 0;
+whiteLtr.Ccap[2][1] := 0;
+whiteLtr.Ccap[3][1] := 0;
+whiteLtr.Ccap[4][1] := color;
+whiteLtr.Ccap[0][2] := 0;
+whiteLtr.Ccap[1][2] := color;
+whiteLtr.Ccap[2][2] := 0;
+whiteLtr.Ccap[3][2] := color;
+whiteLtr.Ccap[4][2] := 0;
+//D              
+whiteLtr.Dcap[0][0] := color;
+whiteLtr.Dcap[1][0] := color;
+whiteLtr.Dcap[2][0] := color;
+whiteLtr.Dcap[3][0] := color;
+whiteLtr.Dcap[4][0] := color;
+whiteLtr.Dcap[0][1] := color;
+whiteLtr.Dcap[1][1] := 0;
+whiteLtr.Dcap[2][1] := 0;
+whiteLtr.Dcap[3][1] := 0;
+whiteLtr.Dcap[4][1] := color;
+whiteLtr.Dcap[0][2] := 0;
+whiteLtr.Dcap[1][2] := color;
+whiteLtr.Dcap[2][2] := color;
+whiteLtr.Dcap[3][2] := color;
+whiteLtr.Dcap[4][2] := 0;
+//E              
+whiteLtr.Ecap[0][0] := color;
+whiteLtr.Ecap[1][0] := color;
+whiteLtr.Ecap[2][0] := color;
+whiteLtr.Ecap[3][0] := color;
+whiteLtr.Ecap[4][0] := color;
+whiteLtr.Ecap[0][1] := color;
+whiteLtr.Ecap[1][1] := 0;
+whiteLtr.Ecap[2][1] := color;
+whiteLtr.Ecap[3][1] := 0;
+whiteLtr.Ecap[4][1] := color;
+whiteLtr.Ecap[0][2] := color;
+whiteLtr.Ecap[1][2] := 0;
+whiteLtr.Ecap[2][2] := 0;
+whiteLtr.Ecap[3][2] := 0;
+whiteLtr.Ecap[4][2] := color;
+//F              
+whiteLtr.Fcap[0][0] := color;
+whiteLtr.Fcap[1][0] := color;
+whiteLtr.Fcap[2][0] := color;
+whiteLtr.Fcap[3][0] := color;
+whiteLtr.Fcap[4][0] := color;
+whiteLtr.Fcap[0][1] := color;
+whiteLtr.Fcap[1][1] := 0;
+whiteLtr.Fcap[2][1] := color;
+whiteLtr.Fcap[3][1] := 0;
+whiteLtr.Fcap[4][1] := 0;
+whiteLtr.Fcap[0][2] := color;
+whiteLtr.Fcap[1][2] := 0;
+whiteLtr.Fcap[2][2] := 0;
+whiteLtr.Fcap[3][2] := 0;
+whiteLtr.Fcap[4][2] := 0;
+//G              
+whiteLtr.Gcap[0][0] := 0;
+whiteLtr.Gcap[1][0] := color;
+whiteLtr.Gcap[2][0] := color;
+whiteLtr.Gcap[3][0] := color;
+whiteLtr.Gcap[4][0] := 0;
+whiteLtr.Gcap[0][1] := color;
+whiteLtr.Gcap[1][1] := 0;
+whiteLtr.Gcap[2][1] := color;
+whiteLtr.Gcap[3][1] := 0;
+whiteLtr.Gcap[4][1] := color;
+whiteLtr.Gcap[0][2] := color;
+whiteLtr.Gcap[1][2] := 0;
+whiteLtr.Gcap[2][2] := color;
+whiteLtr.Gcap[3][2] := color;
+whiteLtr.Gcap[4][2] := color;
+//H              
+whiteLtr.Hcap[0][0] := color;
+whiteLtr.Hcap[1][0] := color;
+whiteLtr.Hcap[2][0] := color;
+whiteLtr.Hcap[3][0] := color;
+whiteLtr.Hcap[4][0] := color;
+whiteLtr.Hcap[0][1] := 0;
+whiteLtr.Hcap[1][1] := 0;
+whiteLtr.Hcap[2][1] := color;
+whiteLtr.Hcap[3][1] := 0;
+whiteLtr.Hcap[4][1] := 0;
+whiteLtr.Hcap[0][2] := color;
+whiteLtr.Hcap[1][2] := color;
+whiteLtr.Hcap[2][2] := color;
+whiteLtr.Hcap[3][2] := color;
+whiteLtr.Hcap[4][2] := color;
+//I              
+whiteLtr.Icap[0][0] := color;
+whiteLtr.Icap[1][0] := 0;
+whiteLtr.Icap[2][0] := 0;
+whiteLtr.Icap[3][0] := 0;
+whiteLtr.Icap[4][0] := color;
+whiteLtr.Icap[0][1] := color;
+whiteLtr.Icap[1][1] := color;
+whiteLtr.Icap[2][1] := color;
+whiteLtr.Icap[3][1] := color;
+whiteLtr.Icap[4][1] := color;
+whiteLtr.Icap[0][2] := color;
+whiteLtr.Icap[1][2] := 0;
+whiteLtr.Icap[2][2] := 0;
+whiteLtr.Icap[3][2] := 0;
+whiteLtr.Icap[4][2] := color;
+//J              
+whiteLtr.Jcap[0][0] := 0;
+whiteLtr.Jcap[1][0] := 0;
+whiteLtr.Jcap[2][0] := 0;
+whiteLtr.Jcap[3][0] := color;
+whiteLtr.Jcap[4][0] := 0;
+whiteLtr.Jcap[0][1] := 0;
+whiteLtr.Jcap[1][1] := 0;
+whiteLtr.Jcap[2][1] := 0;
+whiteLtr.Jcap[3][1] := 0;
+whiteLtr.Jcap[4][1] := color;
+whiteLtr.Jcap[0][2] := color;
+whiteLtr.Jcap[1][2] := color;
+whiteLtr.Jcap[2][2] := color;
+whiteLtr.Jcap[3][2] := color;
+whiteLtr.Jcap[4][2] := 0;
+//K              
+whiteLtr.Kcap[0][0] := color;
+whiteLtr.Kcap[1][0] := color;
+whiteLtr.Kcap[2][0] := color;
+whiteLtr.Kcap[3][0] := color;
+whiteLtr.Kcap[4][0] := color;
+whiteLtr.Kcap[0][1] := 0;
+whiteLtr.Kcap[1][1] := 0;
+whiteLtr.Kcap[2][1] := color;
+whiteLtr.Kcap[3][1] := 0;
+whiteLtr.Kcap[4][1] := 0;
+whiteLtr.Kcap[0][2] := color;
+whiteLtr.Kcap[1][2] := color;
+whiteLtr.Kcap[2][2] := 0;
+whiteLtr.Kcap[3][2] := color;
+whiteLtr.Kcap[4][2] := color;
+//L              
+whiteLtr.Lcap[0][0] := color;
+whiteLtr.Lcap[1][0] := color;
+whiteLtr.Lcap[2][0] := color;
+whiteLtr.Lcap[3][0] := color;
+whiteLtr.Lcap[4][0] := color;
+whiteLtr.Lcap[0][1] := 0;
+whiteLtr.Lcap[1][1] := 0;
+whiteLtr.Lcap[2][1] := 0;
+whiteLtr.Lcap[3][1] := 0;
+whiteLtr.Lcap[4][1] := color;
+whiteLtr.Lcap[0][2] := 0;
+whiteLtr.Lcap[1][2] := 0;
+whiteLtr.Lcap[2][2] := 0;
+whiteLtr.Lcap[3][2] := 0;
+whiteLtr.Lcap[4][2] := color;
+//M              
+whiteLtr.Mcap[0][0] := color;
+whiteLtr.Mcap[1][0] := color;
+whiteLtr.Mcap[2][0] := color;
+whiteLtr.Mcap[3][0] := color;
+whiteLtr.Mcap[4][0] := color;
+whiteLtr.Mcap[0][1] := 0;
+whiteLtr.Mcap[1][1] := color;
+whiteLtr.Mcap[2][1] := 0;
+whiteLtr.Mcap[3][1] := 0;
+whiteLtr.Mcap[4][1] := 0;
+whiteLtr.Mcap[0][2] := color;
+whiteLtr.Mcap[1][2] := color;
+whiteLtr.Mcap[2][2] := color;
+whiteLtr.Mcap[3][2] := color;
+whiteLtr.Mcap[4][2] := color;
+//N              
+whiteLtr.Ncap[0][0] := color;
+whiteLtr.Ncap[1][0] := color;
+whiteLtr.Ncap[2][0] := color;
+whiteLtr.Ncap[3][0] := color;
+whiteLtr.Ncap[4][0] := color;
+whiteLtr.Ncap[0][1] := color;
+whiteLtr.Ncap[1][1] := 0;
+whiteLtr.Ncap[2][1] := 0;
+whiteLtr.Ncap[3][1] := 0;
+whiteLtr.Ncap[4][1] := 0;
+whiteLtr.Ncap[0][2] := 0;
+whiteLtr.Ncap[1][2] := color;
+whiteLtr.Ncap[2][2] := color;
+whiteLtr.Ncap[3][2] := color;
+whiteLtr.Ncap[4][2] := color;
+//O              
+whiteLtr.Ocap[0][0] := 0;
+whiteLtr.Ocap[1][0] := color;
+whiteLtr.Ocap[2][0] := color;
+whiteLtr.Ocap[3][0] := color;
+whiteLtr.Ocap[4][0] := 0;
+whiteLtr.Ocap[0][1] := color;
+whiteLtr.Ocap[1][1] := 0;
+whiteLtr.Ocap[2][1] := 0;
+whiteLtr.Ocap[3][1] := 0;
+whiteLtr.Ocap[4][1] := color;
+whiteLtr.Ocap[0][2] := 0;
+whiteLtr.Ocap[1][2] := color;
+whiteLtr.Ocap[2][2] := color;
+whiteLtr.Ocap[3][2] := color;
+whiteLtr.Ocap[4][2] := 0;
+//P              
+whiteLtr.Pcap[0][0] := color;
+whiteLtr.Pcap[1][0] := color;
+whiteLtr.Pcap[2][0] := color;
+whiteLtr.Pcap[3][0] := color;
+whiteLtr.Pcap[4][0] := color;
+whiteLtr.Pcap[0][1] := color;
+whiteLtr.Pcap[1][1] := 0;
+whiteLtr.Pcap[2][1] := color;
+whiteLtr.Pcap[3][1] := 0;
+whiteLtr.Pcap[4][1] := 0;
+whiteLtr.Pcap[0][2] := 0;
+whiteLtr.Pcap[1][2] := color;
+whiteLtr.Pcap[2][2] := 0;
+whiteLtr.Pcap[3][2] := 0;
+whiteLtr.Pcap[4][2] := 0;
+//Q              
+whiteLtr.Qcap[0][0] := 0;
+whiteLtr.Qcap[1][0] := color;
+whiteLtr.Qcap[2][0] := color;
+whiteLtr.Qcap[3][0] := 0;
+whiteLtr.Qcap[4][0] := 0;
+whiteLtr.Qcap[0][1] := color;
+whiteLtr.Qcap[1][1] := 0;
+whiteLtr.Qcap[2][1] := 0;
+whiteLtr.Qcap[3][1] := color;
+whiteLtr.Qcap[4][1] := 0;
+whiteLtr.Qcap[0][2] := 0;
+whiteLtr.Qcap[1][2] := color;
+whiteLtr.Qcap[2][2] := color;
+whiteLtr.Qcap[3][2] := 0;
+whiteLtr.Qcap[4][2] := color;
+//R              
+whiteLtr.Rcap[0][0] := color;
+whiteLtr.Rcap[1][0] := color;
+whiteLtr.Rcap[2][0] := color;
+whiteLtr.Rcap[3][0] := color;
+whiteLtr.Rcap[4][0] := color;
+whiteLtr.Rcap[0][1] := color;
+whiteLtr.Rcap[1][1] := 0;
+whiteLtr.Rcap[2][1] := color;
+whiteLtr.Rcap[3][1] := 0;
+whiteLtr.Rcap[4][1] := 0;
+whiteLtr.Rcap[0][2] := 0;
+whiteLtr.Rcap[1][2] := color;
+whiteLtr.Rcap[2][2] := 0;
+whiteLtr.Rcap[3][2] := color;
+whiteLtr.Rcap[4][2] := color;
+//S              
+whiteLtr.Scap[0][0] := color;
+whiteLtr.Scap[1][0] := color;
+whiteLtr.Scap[2][0] := color;
+whiteLtr.Scap[3][0] := 0;
+whiteLtr.Scap[4][0] := color;
+whiteLtr.Scap[0][1] := color;
+whiteLtr.Scap[1][1] := 0;
+whiteLtr.Scap[2][1] := color;
+whiteLtr.Scap[3][1] := 0;
+whiteLtr.Scap[4][1] := color;
+whiteLtr.Scap[0][2] := color;
+whiteLtr.Scap[1][2] := 0;
+whiteLtr.Scap[2][2] := color;
+whiteLtr.Scap[3][2] := color;
+whiteLtr.Scap[4][2] := color;
+//T              
+whiteLtr.Tcap[0][0] := color;
+whiteLtr.Tcap[1][0] := 0;
+whiteLtr.Tcap[2][0] := 0;
+whiteLtr.Tcap[3][0] := 0;
+whiteLtr.Tcap[4][0] := 0;
+whiteLtr.Tcap[0][1] := color;
+whiteLtr.Tcap[1][1] := color;
+whiteLtr.Tcap[2][1] := color;
+whiteLtr.Tcap[3][1] := color;
+whiteLtr.Tcap[4][1] := color;
+whiteLtr.Tcap[0][2] := color;
+whiteLtr.Tcap[1][2] := 0;
+whiteLtr.Tcap[2][2] := 0;
+whiteLtr.Tcap[3][2] := 0;
+whiteLtr.Tcap[4][2] := 0;
+//U              
+whiteLtr.Ucap[0][0] := color;
+whiteLtr.Ucap[1][0] := color;
+whiteLtr.Ucap[2][0] := color;
+whiteLtr.Ucap[3][0] := color;
+whiteLtr.Ucap[4][0] := color;
+whiteLtr.Ucap[0][1] := 0;
+whiteLtr.Ucap[1][1] := 0;
+whiteLtr.Ucap[2][1] := 0;
+whiteLtr.Ucap[3][1] := 0;
+whiteLtr.Ucap[4][1] := color;
+whiteLtr.Ucap[0][2] := color;
+whiteLtr.Ucap[1][2] := color;
+whiteLtr.Ucap[2][2] := color;
+whiteLtr.Ucap[3][2] := color;
+whiteLtr.Ucap[4][2] := color;
+//V              
+whiteLtr.Vcap[0][0] := color;
+whiteLtr.Vcap[1][0] := color;
+whiteLtr.Vcap[2][0] := color;
+whiteLtr.Vcap[3][0] := color;
+whiteLtr.Vcap[4][0] := 0;
+whiteLtr.Vcap[0][1] := 0;
+whiteLtr.Vcap[1][1] := 0;
+whiteLtr.Vcap[2][1] := 0;
+whiteLtr.Vcap[3][1] := 0;
+whiteLtr.Vcap[4][1] := color;
+whiteLtr.Vcap[0][2] := color;
+whiteLtr.Vcap[1][2] := color;
+whiteLtr.Vcap[2][2] := color;
+whiteLtr.Vcap[3][2] := color;
+whiteLtr.Vcap[4][2] := 0;
+//W              
+whiteLtr.Wcap[0][0] := color;
+whiteLtr.Wcap[1][0] := color;
+whiteLtr.Wcap[2][0] := color;
+whiteLtr.Wcap[3][0] := color;
+whiteLtr.Wcap[4][0] := color;
+whiteLtr.Wcap[0][1] := 0;
+whiteLtr.Wcap[1][1] := 0;
+whiteLtr.Wcap[2][1] := 0;
+whiteLtr.Wcap[3][1] := color;
+whiteLtr.Wcap[4][1] := 0;
+whiteLtr.Wcap[0][2] := color;
+whiteLtr.Wcap[1][2] := color;
+whiteLtr.Wcap[2][2] := color;
+whiteLtr.Wcap[3][2] := color;
+whiteLtr.Wcap[4][2] := color;
+//X              
+whiteLtr.Xcap[0][0] := color;
+whiteLtr.Xcap[1][0] := color;
+whiteLtr.Xcap[2][0] := 0;
+whiteLtr.Xcap[3][0] := color;
+whiteLtr.Xcap[4][0] := color;
+whiteLtr.Xcap[0][1] := 0;
+whiteLtr.Xcap[1][1] := 0;
+whiteLtr.Xcap[2][1] := color;
+whiteLtr.Xcap[3][1] := 0;
+whiteLtr.Xcap[4][1] := 0;
+whiteLtr.Xcap[0][2] := color;
+whiteLtr.Xcap[1][2] := color;
+whiteLtr.Xcap[2][2] := 0;
+whiteLtr.Xcap[3][2] := color;
+whiteLtr.Xcap[4][2] := color;
+//Y              
+whiteLtr.Ycap[0][0] := color;
+whiteLtr.Ycap[1][0] := color;
+whiteLtr.Ycap[2][0] := color;
+whiteLtr.Ycap[3][0] := 0;
+whiteLtr.Ycap[4][0] := 0;
+whiteLtr.Ycap[0][1] := 0;
+whiteLtr.Ycap[1][1] := 0;
+whiteLtr.Ycap[2][1] := color;
+whiteLtr.Ycap[3][1] := color;
+whiteLtr.Ycap[4][1] := color;
+whiteLtr.Ycap[0][2] := color;
+whiteLtr.Ycap[1][2] := color;
+whiteLtr.Ycap[2][2] := color;
+whiteLtr.Ycap[3][2] := 0;
+whiteLtr.Ycap[4][2] := 0;
+//Z              
+whiteLtr.Zcap[0][0] := color;
+whiteLtr.Zcap[1][0] := 0;
+whiteLtr.Zcap[2][0] := 0;
+whiteLtr.Zcap[3][0] := color;
+whiteLtr.Zcap[4][0] := color;
+whiteLtr.Zcap[0][1] := color;
+whiteLtr.Zcap[1][1] := 0;
+whiteLtr.Zcap[2][1] := color;
+whiteLtr.Zcap[3][1] := 0;
+whiteLtr.Zcap[4][1] := color;
+whiteLtr.Zcap[0][2] := color;
+whiteLtr.Zcap[1][2] := color;
+whiteLtr.Zcap[2][2] := 0;
+whiteLtr.Zcap[3][2] := 0;
+whiteLtr.Zcap[4][2] := color;
+//?
+whiteLtr.question[0][0] := color;
+whiteLtr.question[1][0] := 0;
+whiteLtr.question[2][0] := 0;
+whiteLtr.question[3][0] := 0;
+whiteLtr.question[4][0] := 0;
+whiteLtr.question[0][1] := color;
+whiteLtr.question[1][1] := 0;
+whiteLtr.question[2][1] := color;
+whiteLtr.question[3][1] := 0;
+whiteLtr.question[4][1] := color;
+whiteLtr.question[0][2] := 0;
+whiteLtr.question[1][2] := color;
+whiteLtr.question[2][2] := 0;
+whiteLtr.question[3][2] := 0;
+whiteLtr.question[4][2] := 0;
+//0
+whiteLtr.num0[0][0] := color;
+whiteLtr.num0[1][0] := color;
+whiteLtr.num0[2][0] := color;
+whiteLtr.num0[3][0] := color;
+whiteLtr.num0[4][0] := color;
+whiteLtr.num0[0][1] := color;
+whiteLtr.num0[1][1] := 0;
+whiteLtr.num0[2][1] := 0;
+whiteLtr.num0[3][1] := 0;
+whiteLtr.num0[4][1] := color;
+whiteLtr.num0[0][2] := color;
+whiteLtr.num0[1][2] := color;
+whiteLtr.num0[2][2] := color;
+whiteLtr.num0[3][2] := color;
+whiteLtr.num0[4][2] := color;
+//1
+whiteLtr.num1[0][0] := 0;
+whiteLtr.num1[1][0] := 0;
+whiteLtr.num1[2][0] := 0;
+whiteLtr.num1[3][0] := 0;
+whiteLtr.num1[4][0] := 0;
+whiteLtr.num1[0][1] := color;
+whiteLtr.num1[1][1] := color;
+whiteLtr.num1[2][1] := color;
+whiteLtr.num1[3][1] := color;
+whiteLtr.num1[4][1] := color;
+whiteLtr.num1[0][2] := 0;
+whiteLtr.num1[1][2] := 0;
+whiteLtr.num1[2][2] := 0;
+whiteLtr.num1[3][2] := 0;
+whiteLtr.num1[4][2] := 0;
+//2
+whiteLtr.num2[0][0] := color;
+whiteLtr.num2[1][0] := 0;
+whiteLtr.num2[2][0] := color;
+whiteLtr.num2[3][0] := color;
+whiteLtr.num2[4][0] := color;
+whiteLtr.num2[0][1] := color;
+whiteLtr.num2[1][1] := 0;
+whiteLtr.num2[2][1] := color;
+whiteLtr.num2[3][1] := 0;
+whiteLtr.num2[4][1] := color;
+whiteLtr.num2[0][2] := color;
+whiteLtr.num2[1][2] := color;
+whiteLtr.num2[2][2] := color;
+whiteLtr.num2[3][2] := 0;
+whiteLtr.num2[4][2] := color;
+//3
+whiteLtr.num3[0][0] := color;
+whiteLtr.num3[1][0] := 0;
+whiteLtr.num3[2][0] := color;
+whiteLtr.num3[3][0] := 0;
+whiteLtr.num3[4][0] := color;
+whiteLtr.num3[0][1] := color;
+whiteLtr.num3[1][1] := 0;
+whiteLtr.num3[2][1] := color;
+whiteLtr.num3[3][1] := 0;
+whiteLtr.num3[4][1] := color;
+whiteLtr.num3[0][2] := color;
+whiteLtr.num3[1][2] := color;
+whiteLtr.num3[2][2] := color;
+whiteLtr.num3[3][2] := color;
+whiteLtr.num3[4][2] := color;
+//4
+whiteLtr.num4[0][0] := color;
+whiteLtr.num4[1][0] := color;
+whiteLtr.num4[2][0] := color;
+whiteLtr.num4[3][0] := 0;
+whiteLtr.num4[4][0] := 0;
+whiteLtr.num4[0][1] := 0;
+whiteLtr.num4[1][1] := 0;
+whiteLtr.num4[2][1] := color;
+whiteLtr.num4[3][1] := 0;
+whiteLtr.num4[4][1] := 0;
+whiteLtr.num4[0][2] := color;
+whiteLtr.num4[1][2] := color;
+whiteLtr.num4[2][2] := color;
+whiteLtr.num4[3][2] := color;
+whiteLtr.num4[4][2] := color;
+//5
+whiteLtr.num5[0][0] := color;
+whiteLtr.num5[1][0] := color;
+whiteLtr.num5[2][0] := color;
+whiteLtr.num5[3][0] := 0;
+whiteLtr.num5[4][0] := color;
+whiteLtr.num5[0][1] := color;
+whiteLtr.num5[1][1] := 0;
+whiteLtr.num5[2][1] := color;
+whiteLtr.num5[3][1] := 0;
+whiteLtr.num5[4][1] := color;
+whiteLtr.num5[0][2] := color;
+whiteLtr.num5[1][2] := 0;
+whiteLtr.num5[2][2] := color;
+whiteLtr.num5[3][2] := color;
+whiteLtr.num5[4][2] := color;
+//6
+whiteLtr.num6[0][0] := color;
+whiteLtr.num6[1][0] := color;
+whiteLtr.num6[2][0] := color;
+whiteLtr.num6[3][0] := color;
+whiteLtr.num6[4][0] := color;
+whiteLtr.num6[0][1] := 0;
+whiteLtr.num6[1][1] := 0;
+whiteLtr.num6[2][1] := color;
+whiteLtr.num6[3][1] := 0;
+whiteLtr.num6[4][1] := color;
+whiteLtr.num6[0][2] := 0;
+whiteLtr.num6[1][2] := 0;
+whiteLtr.num6[2][2] := color;
+whiteLtr.num6[3][2] := color;
+whiteLtr.num6[4][2] := color;
+//7
+whiteLtr.num7[0][0] := color;
+whiteLtr.num7[1][0] := 0;
+whiteLtr.num7[2][0] := 0;
+whiteLtr.num7[3][0] := 0;
+whiteLtr.num7[4][0] := 0;
+whiteLtr.num7[0][1] := color;
+whiteLtr.num7[1][1] := 0;
+whiteLtr.num7[2][1] := 0;
+whiteLtr.num7[3][1] := 0;
+whiteLtr.num7[4][1] := 0;
+whiteLtr.num7[0][2] := color;
+whiteLtr.num7[1][2] := color;
+whiteLtr.num7[2][2] := color;
+whiteLtr.num7[3][2] := color;
+whiteLtr.num7[4][2] := color;
+//8
+whiteLtr.num8[0][0] := color;
+whiteLtr.num8[1][0] := color;
+whiteLtr.num8[2][0] := color;
+whiteLtr.num8[3][0] := color;
+whiteLtr.num8[4][0] := color;
+whiteLtr.num8[0][1] := color;
+whiteLtr.num8[1][1] := 0;
+whiteLtr.num8[2][1] := color;
+whiteLtr.num8[3][1] := 0;
+whiteLtr.num8[4][1] := color;
+whiteLtr.num8[0][2] := color;
+whiteLtr.num8[1][2] := color;
+whiteLtr.num8[2][2] := color;
+whiteLtr.num8[3][2] := color;
+whiteLtr.num8[4][2] := color;
+//9
+whiteLtr.num9[0][0] := color;
+whiteLtr.num9[1][0] := color;
+whiteLtr.num9[2][0] := color;
+whiteLtr.num9[3][0] := 0;
+whiteLtr.num9[4][0] := 0;
+whiteLtr.num9[0][1] := color;
+whiteLtr.num9[1][1] := 0;
+whiteLtr.num9[2][1] := color;
+whiteLtr.num9[3][1] := 0;
+whiteLtr.num9[4][1] := 0;
+whiteLtr.num9[0][2] := color;
+whiteLtr.num9[1][2] := color;
+whiteLtr.num9[2][2] := color;
+whiteLtr.num9[3][2] := color;
+whiteLtr.num9[4][2] := color;
+//:
+whiteLtr.colon[0][0] := 0;
+whiteLtr.colon[1][0] := 0;
+whiteLtr.colon[2][0] := 0;
+whiteLtr.colon[3][0] := 0;
+whiteLtr.colon[4][0] := 0;
+whiteLtr.colon[0][1] := 0;
+whiteLtr.colon[1][1] := color;
+whiteLtr.colon[2][1] := 0;
+whiteLtr.colon[3][1] := color;
+whiteLtr.colon[4][1] := 0;
+whiteLtr.colon[0][2] := 0;
+whiteLtr.colon[1][2] := 0;
+whiteLtr.colon[2][2] := 0;
+whiteLtr.colon[3][2] := 0;
+whiteLtr.colon[4][2] := 0;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="drawRunningLights" Id="{7f1a04fb-e308-485d-898a-a2aac5129605}">
+      <Declaration><![CDATA[METHOD drawRunningLights
+VAR_INPUT
+	color : UDINT;
+END_VAR
+VAR
+	ltCounter : INT := 0;
+	downCounter : INT := 0;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+FOR n := UDINT_TO_INT(color) TO UDINT_TO_INT(color) - 255 BY -10 DO
+	runningLights[ltCounter].color := INT_TO_UDINT(n);
+	runningLights[ltCounter].col := 0;
+	runningLights[ltCounter].row := downCounter;
+	
+	ltCounter := ltCounter + 1;
+	downCounter := downCounter - 1;
+END_FOR
+runningLights[25].color := 0;
+ltCounter := 0;
+downCounter := 0;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="mSeasonCheck" Id="{4d5247b6-67b3-40b2-98b0-d434382d7fd5}">
+      <Declaration><![CDATA[METHOD mSeasonCheck
+VAR_OUTPUT
+	
+END_VAR
+VAR
+	
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[getTimeDate(START := TRUE, TIMESTR => currTime);
+IF NOT initMonth THEN
+	thisMonth := currTime.wMonth;
+	initMonth := TRUE;
+END_IF
+IF thisMonth <> currTime.wMonth THEN
+	thisMonth := currTime.wMonth;
+	reloadGif := TRUE;
+	CASE currTime.wMonth OF
+		1: //January
+			gifToLoad := '';
+	
+		2: //February
+			gifToLoad := '';
+			
+		3: //March
+			gifToLoad := '';
+	
+		4: //April
+			gifToLoad := '';
+			
+		5: //May
+			gifToLoad := '';
+			
+		6: //June
+			gifToLoad := '';
+			
+		7: //July
+			gifToLoad := 'C:\Gifs\summer.csv';
+			loop := TRUE;
+			//PixelColor = (blue * 65536) + (Green * 256) + Red
+			//beckhoffColor := (255 * 65536) + (255 * 256) + 255;//white
+			beckhoffColor := 255;//red
+			txtColor := 255;//black
+			bInitLetters := FALSE;
+			bHollywood := FALSE;
+			bRunningLights := FALSE;
+			
+		8: //August
+			gifToLoad := '';
+		
+		9: //September
+			gifToLoad := '';
+			
+		10: //October
+			gifToLoad := '';
+			
+		11: //November
+			gifToLoad := '';
+			
+		12: //December
+			gifToLoad := '';
+	
+	END_CASE
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateMarquee" Id="{48eb685a-0b87-4235-95e1-c8ff5a59e120}">
+      <Declaration><![CDATA[METHOD UpdateMarquee
+VAR_INPUT
+	bEnable : BOOL;
+END_VAR
+VAR
+	
+	bInitAnimation : BOOL;
+	runningColor : UDINT := 255;
+	
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+IF NOT bInitLetters THEN
+
+	drawLetters(color := beckhoffColor);
+	drawCapLetters(color := txtColor);
+	//drawMIDLetters(color := );
+	drawRunningLights(color := runningColor);
+	
+	bInitLetters := TRUE;
+	
+END_IF
+
+//mSeasonCheck();
+aBackgroundSelect();
+aEraseBoard();
+
+IF bHollywood THEN
+	aHollywoodBeckhoff();
+ELSE
+	aWriteBeckhoff();
+END_IF
+
+aAlternateSubText();
+IF bRunningLights THEN
+	aRunningLights();
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteLetter" Id="{31a92369-be8d-4c46-8cf6-48d6d4363717}">
+      <Declaration><![CDATA[METHOD WriteLetter
+VAR_INPUT
+	letter : ARRAY [0..9] OF ARRAY [0..4] OF UDINT;
+	row : INT;
+	col : INT;
+END_VAR
+
+VAR
+	i: INT;
+	j: INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[FOR i := 0 TO 9 BY 1 DO
+	FOR j := 0 TO 4 BY 1 DO
+		m2048.mMatrix[row + i][col + j] := letter[i][j];
+	END_FOR
+END_FOR]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="writeSmallLtrs" Id="{3257febe-3b9b-43df-9b8e-0c129196a345}">
+      <Declaration><![CDATA[METHOD writeSmallLtrs
+VAR_INPUT
+	letter : ARRAY [0..4] OF ARRAY [0..2] OF UDINT;
+	row : INT;
+	col : INT;
+END_VAR
+VAR
+	i: INT;
+	j: INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[FOR i := 0 TO 4 BY 1 DO
+	FOR j := 0 TO 2 BY 1 DO
+		m2048.mMatrix[row - i][col + j] := letter[i][j];
+	END_FOR
+END_FOR]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

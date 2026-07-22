@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <GVL Name="HMI" Id="{fef92d0a-c096-4d8b-ba45-3381c417c7e4}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	joyLeft : BOOL;
+	joyRight : BOOL;
+	bButton : BOOL;
+	aButton : BOOL;
+	xButton : BOOL;
+	reset : BOOL;
+	
+	lampTest : BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>
